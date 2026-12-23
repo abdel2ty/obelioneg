@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReduced, qs, qsa } from './utils.js';
 
 /**
@@ -39,100 +40,189 @@ function line(ctx, x1, y1, x2, y2) {
 
 const SCENES = {
   silos() {
-    let dots = [];
-    return (ctx, { w, h, cx, t, dt, mouse }) => {
-      if (!dots.length) {
-        const n = w < 700 ? 56 : 130;
-        dots = Array.from({ length: n }, (_, i) => ({
-          side: i % 2,
-          u: Math.random(),
-          y: Math.random() * h,
-          vx: rand(-0.05, 0.05),
-          vy: rand(-28, 28),
-          r: rand(2, 5),
-        }));
-      }
-      glow(ctx, w * 0.1, h * 0.15, w * 0.55, BLUE, 0.22);
-      glow(ctx, w * 0.95, h * 0.9, w * 0.5, ORANGE, 0.2);
+    const dust = Array.from({ length: 90 }, (_, i) => ({ k: i % 3, u: rand(-1, 1), v: Math.random(), s: rand(0.02, 0.07) }));
+    const COLORS = [BLUE, LIME, ORANGE];
+    return (ctx, { w, h, cx, cy, sw, t, mouse }) => {
+      const floor = cy + sw * 0.4;
+      const sway = mouse.active ? (mouse.x / w - 0.5) * 30 : 0;
 
-      // Echoes of the wall, pulsing outwards.
-      for (let i = 1; i <= 7; i += 1) {
-        const off = ((i + t * 0.25) % 7) * w * 0.085;
-        ctx.strokeStyle = rgba(ORANGE, 0.22 * (1 - off / (w * 0.6)));
-        ctx.lineWidth = 1.5;
-        line(ctx, cx - off, 0, cx - off, h);
-        line(ctx, cx + off, 0, cx + off, h);
-      }
-
-      const pos = dots.map((d) => {
-        d.u += d.vx * dt;
-        d.y += d.vy * dt;
-        if (d.u < 0 || d.u > 1) d.vx *= -1;
-        if (d.y < 0 || d.y > h) d.vy *= -1;
-        d.u = Math.min(1, Math.max(0, d.u));
-        const min = d.side ? cx + 14 : 0;
-        const max = d.side ? w : cx - 14;
-        let x = min + d.u * (max - min);
-        let { y } = d;
-        const dx = x - mouse.x;
-        const dy = y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 140 && dist > 0) {
-          const push = (140 - dist) * 0.4;
-          x += (dx / dist) * push;
-          y += (dy / dist) * push;
-          x = Math.min(max, Math.max(min, x));
-        }
-        return { x, y, r: d.r, side: d.side };
-      });
-
+      // A floor running to the horizon.
       ctx.lineWidth = 1;
-      pos.forEach((a, i) => {
-        for (let j = i + 2; j < pos.length; j += 2) {
-          const b = pos[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 120) {
-            ctx.strokeStyle = rgba(a.side ? INK : BLUE, 0.3 * (1 - dist / 120));
-            line(ctx, a.x, a.y, b.x, b.y);
-          }
+      for (let i = -14; i <= 14; i += 1) {
+        ctx.strokeStyle = rgba(CREAM, 0.09);
+        line(ctx, cx + i * 36 - sway, floor - 60, cx + i * 190 - sway * 3, h);
+      }
+      for (let i = 0; i < 9; i += 1) {
+        const k = ((i + (t * 0.25) % 1) / 9) ** 2;
+        ctx.strokeStyle = rgba(CREAM, 0.14 * k);
+        line(ctx, 0, floor - 60 + k * (h - floor + 60), w, floor - 60 + k * (h - floor + 60));
+      }
+
+      // One spotlight per silo; their light and dust never mix.
+      COLORS.forEach((color, k) => {
+        const x = cx + (k - 1) * sw * 0.35;
+        const half = sw * 0.155;
+        const beam = ctx.createLinearGradient(0, 0, 0, floor);
+        beam.addColorStop(0, rgba(color, 0.04));
+        beam.addColorStop(1, rgba(color, 0.34 + 0.06 * Math.sin(t * 1.4 + k * 2)));
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(x - half * 0.2 + sway, 0);
+        ctx.lineTo(x + half * 0.2 + sway, 0);
+        ctx.lineTo(x + half, floor);
+        ctx.lineTo(x - half, floor);
+        ctx.fill();
+        for (let r = 0; r < 4; r += 1) {
+          const p = (r / 4 + t * 0.18 + k * 0.1) % 1;
+          ctx.beginPath();
+          ctx.ellipse(x, floor, half * (0.7 + p), half * (0.7 + p) * 0.24, 0, 0, TAU);
+          ctx.strokeStyle = rgba(color, 0.75 * (1 - p));
+          ctx.lineWidth = 2;
+          ctx.stroke();
         }
-        dot(ctx, a.x, a.y, a.r, rgba(a.side ? INK : BLUE, 0.5));
+        dust.filter((d) => d.k === k).forEach((d) => {
+          const v = (d.v + t * d.s) % 1;
+          const y = floor * (1 - v);
+          const spread = half * (0.2 + 0.8 * (y / floor));
+          dot(ctx, x + d.u * spread + sway * (1 - y / floor), y, 1.8, rgba(color, Math.sin(v * Math.PI)));
+        });
       });
     };
   },
 
   journey() {
-    return (ctx, { w, h, t, mouse }) => {
-      glow(ctx, w * 0.8, h * 0.1, w * 0.55, '120,140,255', 0.75);
-      glow(ctx, w * 0.15, h, w * 0.6, INK, 0.45);
+    const stars = Array.from({ length: 110 }, () => [Math.random(), Math.random(), rand(0.6, 2)]);
+    const SIGNS = [[3, 'Problem', -1], [7, 'Lessons', 1], [11, 'Quizzes', -1], [15, 'Certificate', 1]];
+    const END = 20;
+    let cam = 0;
 
-      // A morphing contour map.
-      ctx.lineWidth = 1.2;
-      [[w * 0.74, h * 0.45], [w * 0.08, h * 0.95]].forEach(([x, y], k) => {
-        for (let i = 1; i < 13; i += 1) {
-          ctx.beginPath();
-          for (let a = 0; a <= TAU + 0.05; a += 0.08) {
-            const r = i * Math.max(w, h) * 0.038
-              * (1 + 0.11 * Math.sin(a * 3 + t * 0.5 + i * 0.4 + k) + 0.06 * Math.sin(a * 5 - t * 0.3));
-            ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
-          }
-          ctx.strokeStyle = rgba(CREAM, 0.17 - i * 0.009);
-          ctx.stroke();
-        }
+    const mascot = (ctx, x, y, r, ring, pupil, look) => {
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.735, 0, TAU);
+      ctx.strokeStyle = ring;
+      ctx.lineWidth = r * 0.53;
+      ctx.stroke();
+      [-1, 1].forEach((side) => dot(ctx, x + side * r * 0.16 + look * r * 0.1, y, r * 0.125, pupil));
+    };
+
+    const pill = (ctx, text, x, y, size, bg, fg) => {
+      ctx.font = `800 ${size}px Unbounded, sans-serif`;
+      const width = ctx.measureText(text.toUpperCase()).width + size * 1.6;
+      ctx.beginPath();
+      ctx.roundRect(x - width / 2, y - size * 1.1, width, size * 2.2, size * 1.1);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text.toUpperCase(), x, y + size * 0.05);
+    };
+
+    return (ctx, { w, h, cx, sw, t, dt, p, mouse }) => {
+      const narrow = w < 900;
+      const hy = h * (narrow ? 0.56 : 0.44);
+      const look = mouse.active ? mouse.x / w - 0.5 : 0;
+      const vx = cx - look * 40;
+      const half = narrow ? w * 0.42 : sw * 0.42;
+      const drop = h - hy;
+      cam += (p * (END - 2.2) - cam) * (dt ? Math.min(1, dt * 7) : 1);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#070a33');
+      sky.addColorStop(hy / h, '#2b3fff');
+      sky.addColorStop(Math.min(1, hy / h + 0.02), '#10165c');
+      sky.addColorStop(1, '#070a33');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+      stars.forEach(([x, y, r], i) => dot(ctx, x * w, y * hy * 0.95, r, rgba(CREAM, 0.35 + 0.35 * Math.sin(t * 2 + i))));
+      glow(ctx, vx, hy, w * 0.34, '150,170,255', 0.85);
+
+      // The real users: always on the horizon, never any closer.
+      const uy = hy - h * 0.1;
+      glow(ctx, vx, uy, sw * 0.3, LIME, 0.3);
+      [-2, -1, 0, 1, 2].forEach((i) => {
+        const y = uy + Math.sin(t * 2 + i) * 5 + Math.abs(i) * 6;
+        mascot(ctx, vx + i * sw * 0.085, y, sw * (i ? 0.028 : 0.04), rgba(LIME, 1), rgba(CREAM, 1), -look);
+      });
+      pill(ctx, 'Real users', vx, uy - sw * 0.085, Math.max(10, sw * 0.022), rgba(LIME, 1), '#0b0b0b');
+
+      const at = (z) => {
+        const d = Math.max(0.35, z - cam);
+        const k = 1.6 / (d + 0.6);
+        return { d, k, y: hy + drop * Math.min(1.4, k * 0.62), x: vx + look * 60 * Math.min(1, k) };
+      };
+
+      // The road stops at END; past it there is nothing.
+      const near = at(cam + 0.35);
+      const far = at(END);
+      const edge = (q, side) => q.x + side * half * q.k;
+      ctx.beginPath();
+      ctx.moveTo(edge(near, -1), near.y);
+      ctx.lineTo(edge(far, -1), far.y);
+      ctx.lineTo(edge(far, 1), far.y);
+      ctx.lineTo(edge(near, 1), near.y);
+      ctx.fillStyle = rgba(INK, 0.9);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = rgba(LIME, 1);
+      [-1, 1].forEach((side) => line(ctx, edge(near, side), near.y, edge(far, side), far.y));
+      for (let z = Math.floor(cam); z < END - 0.5; z += 1) {
+        const a = at(z);
+        const b = at(z + 0.5);
+        ctx.lineWidth = Math.max(1, 9 * a.k);
+        ctx.strokeStyle = rgba(CREAM, 0.8);
+        line(ctx, a.x, a.y, b.x, b.y);
+      }
+
+      // Barrier at the end of the course.
+      const bw = half * far.k * 2.3;
+      const bh = bw * 0.13;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(far.x - bw / 2, far.y - bh * 2, bw, bh);
+      ctx.fillStyle = rgba(CREAM, 1);
+      ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = rgba(ORANGE, 1);
+      for (let i = -1; i < 9; i += 1) {
+        const x = far.x - bw / 2 + (i * bw) / 8;
+        ctx.beginPath();
+        ctx.moveTo(x, far.y - bh);
+        ctx.lineTo(x + bh, far.y - bh * 2);
+        ctx.lineTo(x + bh + bw / 16, far.y - bh * 2);
+        ctx.lineTo(x + bw / 16, far.y - bh);
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.fillStyle = rgba(CREAM, 1);
+      [-0.38, 0.38].forEach((o) => ctx.fillRect(far.x + o * bw, far.y - bh, bw * 0.03, bh));
+      if (far.k > 0.3) pill(ctx, 'Course ends here', far.x, far.y - bh * 2 - sw * 0.05, Math.max(9, sw * 0.024 * Math.min(1, far.k * 1.6)), rgba(ORANGE, 1), '#0b0b0b');
+
+      // Milestones rushing past, farthest first.
+      [...SIGNS].reverse().forEach(([z, text, side]) => {
+        if (z - cam < 0.5) return;
+        const q = at(z);
+        const x = q.x + side * half * q.k * 1.25;
+        const size = Math.min(sw * 0.038, sw * 0.055 * q.k);
+        const top = q.y - drop * q.k * 0.42;
+        ctx.globalAlpha = Math.min(1, (z - cam - 0.5) * 1.5);
+        ctx.lineWidth = Math.max(1, 6 * q.k);
+        ctx.strokeStyle = rgba(CREAM, 0.8);
+        line(ctx, x, q.y, x, top);
+        if (size > 4) pill(ctx, text, x, top, size, rgba(CREAM, 1), '#0b0b0b');
+        ctx.globalAlpha = 1;
       });
 
-      // Signals that set off and fade out before they arrive.
-      for (let i = 0; i < 16; i += 1) {
-        const p = (t * (0.09 + (i % 4) * 0.02) + i * 0.137) % 1;
-        const y0 = h * ((i * 0.618) % 1);
-        for (let s = 0; s < 22; s += 1) {
-          const q = p - s * 0.006;
-          if (q < 0) break;
-          const x = q * w * 0.85;
-          const y = y0 + Math.sin(q * 9 + i) * 36 + (mouse.y - y0) * 0.12 * Math.sin(q * Math.PI);
-          dot(ctx, x, y, 3.2 * (1 - s / 22), rgba(LIME, (1 - s / 22) * Math.sin(p * Math.PI) * 0.8));
-        }
-      }
+      // The learner, walking to the edge.
+      const r = sw * 0.085;
+      const moving = Math.abs(p * (END - 2.2) - cam) > 0.05;
+      const bob = moving ? Math.abs(Math.sin(cam * 6)) * r * 0.35 : Math.sin(t * 2) * 3;
+      const wy = hy + drop * 0.66;
+      ctx.beginPath();
+      ctx.ellipse(vx, wy + r * 1.1, r * 0.8, r * 0.18, 0, 0, TAU);
+      ctx.fillStyle = rgba(LIME, 0.3);
+      ctx.fill();
+      mascot(ctx, vx, wy - bob, r, rgba(CREAM, 1), rgba(LIME, 1), look * 2);
     };
   },
 
@@ -243,7 +333,7 @@ export function initGapFx() {
       ctx: canvas.getContext('2d'),
       next: panels[index + 1],
       draw: SCENES[panel.dataset.chasm](),
-      state: { w: 0, h: 0, cx: 0, cy: 0, t: 0, dt: 0, mouse: { x: -999, y: -999, active: false } },
+      state: { sw: 0, p: reduced ? 0.6 : 0, w: 0, h: 0, cx: 0, cy: 0, t: 0, dt: 0, mouse: { x: -999, y: -999, active: false } },
       visible: false,
     };
 
@@ -261,6 +351,7 @@ export function initGapFx() {
         h,
         cx: b.left - a.left + b.width / 2,
         cy: b.top - a.top + b.height / 2,
+        sw: b.width,
       });
       if (reduced) item.render(0);
     };
@@ -288,6 +379,17 @@ export function initGapFx() {
     new IntersectionObserver(([entry]) => {
       item.visible = entry.isIntersecting;
     }).observe(panel);
+
+    if (!reduced && panel.dataset.chasm === 'journey') {
+      ScrollTrigger.create({
+        trigger: panel,
+        start: 'top 25%',
+        end: '+=95%',
+        onUpdate: (self) => {
+          item.state.p = self.progress;
+        },
+      });
+    }
 
     // The giant outlined word drifts against the scroll.
     if (!reduced) {

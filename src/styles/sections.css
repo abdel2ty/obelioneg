@@ -1736,7 +1736,8 @@
 }
 
 .chasm:last-child { margin-bottom: 0; }
-.chasm--journey { --bg: var(--blue); --fg: var(--cream); --accent: var(--lime); }
+.chasm--silos { --bg: var(--ink); --fg: var(--cream); }
+.chasm--journey { --bg: #070a33; --fg: var(--cream); --accent: var(--lime); }
 .chasm--exp { --bg: var(--lime); --accent: var(--blue); }
 .chasm--idea { --bg: var(--orange); --accent: var(--cream); }
 
@@ -1796,30 +1797,6 @@
 .bot__ring { fill: var(--ring, var(--fg)); }
 .bot circle { fill: var(--pupil, var(--accent)); }
 
-.silo {
-  top: 6%;
-  bottom: 6%;
-  display: flex;
-  width: 42%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  border-radius: 999px;
-  font-size: 3cqw;
-}
-
-.silo--a { left: 0; background: var(--blue); color: var(--cream); --ring: var(--cream); --pupil: var(--lime); }
-.silo--b { right: 0; background: var(--ink); color: var(--cream); --ring: var(--lime); --pupil: var(--cream); }
-.silo .bot { width: 40%; }
-.silo-wall { left: calc(50% - 2cqw); top: 0; width: 4cqw; height: 100%; border-radius: 999px; background: var(--orange); }
-
-.road { inset: 0; width: 100%; height: 100%; overflow: visible; }
-.road path { fill: none; stroke-width: 16; stroke-linecap: round; }
-.road__done { stroke: var(--lime); }
-.road__missing { stroke: var(--cream); stroke-dasharray: 2 34; opacity: 0.45; }
-.bot--walker { left: -8cqw; top: -8cqw; width: 16cqw; }
-.road__stop { left: 58%; top: 10%; color: var(--orange); font-size: 13cqw; line-height: 1; }
-
 .tag, .need, .slot {
   padding: 0.6em 1em;
   border-radius: 999px;
@@ -1830,8 +1807,6 @@
   white-space: nowrap;
 }
 
-.tag--start { left: 0; bottom: 0; }
-.tag--end { right: 0; top: 0; }
 
 .cliff { bottom: 0; width: 36%; height: 42%; border-radius: 6cqw 6cqw 0 0; background: var(--blue); }
 .cliff--a { left: 0; }
@@ -1864,7 +1839,6 @@
 @media (prefers-reduced-motion: reduce) {
   .site main > .gap > .chasm { position: relative; }
   .chasm { margin-bottom: 0; }
-  .bot--walker { left: 46%; top: 20%; }
 }
 
 .gap::after {
@@ -1904,8 +1878,85 @@
   z-index: 1;
 }
 
-.chasm__scene .silo,
 .chasm__scene .cliff,
 .chasm__scene .bot--thinker {
   filter: drop-shadow(0 24px 30px rgba(11, 11, 11, 0.28));
+}
+
+/* ---------- Silos: three glass towers ---------- */
+
+.tower {
+  --c: var(--blue);
+  top: 4%;
+  bottom: 6%;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
+}
+
+.tower--a { left: 0; }
+.tower--b { left: 35%; --c: var(--lime); }
+.tower--c { left: 70%; --c: var(--orange); }
+
+.tower__glass {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 6cqw 0 3cqw;
+  border: 2px solid var(--c);
+  border-radius: 999px 999px 5cqw 5cqw;
+  background:
+    linear-gradient(90deg, rgba(246, 243, 234, 0.22), transparent 24%, transparent 78%, rgba(246, 243, 234, 0.1)),
+    rgba(11, 11, 11, 0.35);
+  box-shadow: 0 0 6cqw -1cqw var(--c), inset 0 -8cqw 9cqw -5cqw var(--c);
+}
+
+.tower .bot { width: 56%; --ring: var(--c); --pupil: var(--cream); animation: tower-bob 2.8s ease-in-out infinite alternate; }
+.tower .bot:nth-child(2) { animation-delay: -1.1s; }
+.tower .bot:nth-child(3) { animation-delay: -2s; }
+.tower--b .bot { animation-duration: 3.4s; }
+
+.tower__label {
+  padding: 0.7em 0.9em;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--ink);
+  font-size: 2.5cqw;
+  line-height: 1;
+}
+
+.tower--a .tower__label { color: var(--cream); }
+
+.nolink {
+  top: 44%;
+  display: grid;
+  width: 9cqw;
+  height: 9cqw;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 4cqw;
+}
+
+.nolink--1 { left: 28%; }
+.nolink--2 { left: 63%; }
+
+@keyframes tower-bob {
+  from { translate: 0 -1.6cqw; }
+  to { translate: 0 1.6cqw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower .bot { animation: none; }
+}
+
+.chasm--journey {
+  margin-bottom: 95vh;
 }
