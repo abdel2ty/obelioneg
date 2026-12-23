@@ -49,28 +49,30 @@
 
 .tourbar {
   position: fixed;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  left: 50%;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(14px, env(safe-area-inset-bottom));
   z-index: 9100;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px;
+  gap: 2px;
+  padding: 4px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--cream);
-  box-shadow: 0 0 0 1px rgba(246, 243, 234, 0.2);
-  translate: -50% 0;
+  box-shadow: 0 0 0 1px rgba(246, 243, 234, 0.25);
 }
 
-.tourbar__toggle { min-width: 104px; min-height: 40px; background: var(--lime); color: var(--ink); }
-.tourbar__close { width: 40px; height: 40px; background: transparent; color: var(--cream); }
-.tourbar__track { width: clamp(80px, 18vw, 180px); height: 4px; overflow: hidden; border-radius: 4px; background: rgba(246, 243, 234, 0.2); }
-.tourbar__track span { display: block; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+.tourbar button { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; background: transparent; color: var(--cream); }
+.tourbar__toggle { position: relative; }
+.tourbar__toggle svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: currentColor; }
+.tourbar__toggle .tourbar__ring { width: 40px; height: 40px; fill: none; rotate: -90deg; }
+.tourbar__ring circle { stroke: var(--lime); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tourbar__resume, .tourbar.is-paused .tourbar__pause { visibility: hidden; }
+.tourbar.is-paused .tourbar__resume { visibility: visible; }
 
 /* The chapter dock sits at the bottom on small screens. */
 @media (max-width: 899px) {
-  .tourbar { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .tourbar { bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 
 @keyframes tour-in {

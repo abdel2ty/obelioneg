@@ -5,7 +5,7 @@ import { qs, qsa } from './utils.js';
  * "Watch it like a film": offered after the intro on every visit.
  * The page scrolls itself, and any touch, wheel, click or key pauses it.
  */
-const SPEED = 0.3; // screens per second
+const SPEED = 0.55; // screens per second
 const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 export function offerTour(lenis) {
@@ -14,7 +14,7 @@ export function offerTour(lenis) {
 
   const limit = () => document.documentElement.scrollHeight - window.innerHeight;
   const seconds = limit() / (window.innerHeight * SPEED);
-  const length = seconds < 90 ? 'about a minute' : `about ${Math.round(seconds / 60)} minutes`;
+  const length = seconds < 45 ? 'in under a minute' : seconds < 90 ? 'in about a minute' : `in about ${Math.round(seconds / 60)} minutes`;
 
   const modal = document.createElement('div');
   modal.className = 'tour';
@@ -61,14 +61,17 @@ function startTour(lenis, limit) {
   bar.setAttribute('role', 'group');
   bar.setAttribute('aria-label', 'Tour controls');
   bar.innerHTML = `
-    <button type="button" class="tourbar__toggle">Pause</button>
-    <span class="tourbar__track" aria-hidden="true"><span></span></span>
+    <button type="button" class="tourbar__toggle" aria-label="Pause tour">
+      <svg class="tourbar__ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="1"/></svg>
+      <svg class="tourbar__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+      <svg class="tourbar__resume" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+    </button>
     <button type="button" class="tourbar__close" aria-label="End tour">✕</button>
   `;
   document.body.appendChild(bar);
 
   const toggle = qs('.tourbar__toggle', bar);
-  const fill = qs('.tourbar__track span', bar);
+  const ring = qs('.tourbar__ring circle', bar);
   let playing = false;
   let y = window.scrollY;
   let ramp = 0;
@@ -79,14 +82,15 @@ function startTour(lenis, limit) {
     ramp = Math.min(1, ramp + dt); // ease in over the first second
     y = Math.min(max, y + window.innerHeight * SPEED * ramp * dt);
     lenis.scrollTo(y, { immediate: true, force: true });
-    fill.style.transform = `scaleX(${max > 0 ? y / max : 1})`;
+    ring.style.strokeDashoffset = String(1 - (max > 0 ? y / max : 1));
     if (y >= max) end();
   };
 
   const setPlaying = (next) => {
     if (next === playing) return;
     playing = next;
-    toggle.textContent = next ? 'Pause' : 'Resume';
+    bar.classList.toggle('is-paused', !next);
+    toggle.setAttribute('aria-label', next ? 'Pause tour' : 'Resume tour');
     if (next) {
       y = window.scrollY; // carry on from wherever the visitor went
       ramp = 0;
