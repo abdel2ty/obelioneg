@@ -18,6 +18,7 @@ import { initHero } from './hero.js';
 import { initBackground } from './background.js';
 import { initElevation } from './elevation.js';
 import { initGap } from './gap.js';
+import { initGapFx } from './gapfx.js';
 import { initHow } from './how.js';
 import { initJourney } from './journey.js';
 import { initMarquee } from './marquee.js';
@@ -81,6 +82,7 @@ function boot() {
     // Static, fully readable fallback: no smooth scroll, no pins, no preloader.
     initAccordion();
     initEyes();
+    initGapFx();
     return;
   }
 
@@ -92,6 +94,7 @@ function boot() {
 
   initProgress();
   initGap();
+  initGapFx();
   initHow();
   initJourney();
   // Created after the pinned journey so section-color triggers measure the final layout.

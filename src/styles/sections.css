@@ -1872,3 +1872,40 @@
   display: block;
   height: 45vh;
 }
+
+/* ---------- The Gap: living backgrounds ---------- */
+
+.chasm__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chasm__word {
+  position: absolute;
+  left: 0;
+  bottom: -0.16em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(9rem, 30vw, 30rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--fg);
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.chasm__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.chasm__scene .silo,
+.chasm__scene .cliff,
+.chasm__scene .bot--thinker {
+  filter: drop-shadow(0 24px 30px rgba(11, 11, 11, 0.28));
+}
