@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initTransitions } from './transitions.js';
 import { FINE_POINTER_MQ, prefersReduced, qs, qsa } from './utils.js';
 
 /* ---------- The Gap: drifting fracture + live card counter ---------- */
@@ -269,7 +268,6 @@ function initAnswersDial() {
  */
 export function initElevation() {
   if (prefersReduced()) return;
-  initTransitions();
   initGapExtras();
   initBenefitSpot();
   initPilotEmblem();

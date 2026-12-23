@@ -307,60 +307,14 @@ strong {
   overflow: hidden;
   background: var(--ink);
   color: var(--lime);
-  clip-path: circle(150% at 50% 50%);
 }
 
 .is-loading .preloader {
   display: flex;
 }
 
-.preloader__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(20px, 4vh, 34px);
-  padding: 24px;
-  text-align: center;
-}
-
-.preloader__logo {
-  width: clamp(132px, 25vmin, 212px);
-  height: auto;
-  overflow: visible;
-}
-
-.preloader__ring {
-  fill: none;
-  stroke: var(--lime);
-  stroke-width: 53;
-}
-
-.is-loading .preloader__ring {
-  stroke-dasharray: 461.8;
-  stroke-dashoffset: 461.8;
-}
-
-.preloader__eyes circle {
-  fill: var(--cream);
-}
-
-.is-loading .preloader__eyes .eye__blink {
-  transform: scaleY(0);
-}
-
-.preloader__word {
-  margin: 0;
-  padding-left: 0.42em;
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: clamp(0.82rem, 2.2vmin, 1.05rem);
-  line-height: 1;
-  letter-spacing: 0.42em;
-  color: var(--cream);
-}
-
-.is-loading .preloader__word {
-  opacity: 0;
+.is-loading .preloader .lockup__inner {
+  visibility: hidden;
 }
 
 /* ---------- Brand + eye helpers ---------- */

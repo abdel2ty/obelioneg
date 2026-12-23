@@ -8,11 +8,8 @@ const normalize = (value) => (value || '').trim().toUpperCase();
 /**
  * Section colors
  * --------------
- * Every section keeps its own opaque background, so two sections sharing the
- * screen never fight over one fixed color. A section below the fold is first
- * painted with the previous section's color; when it reaches the trigger line
- * (12% from the bottom of the viewport) it eases to its own color. The seam
- * between sections stays crisp and contrast never depends on scroll position.
+ * Every section keeps its own opaque background, set once, so the seam between
+ * sections stays crisp with no color transition.
  *
  * The fixed ambient layer (rings + blobs) sits above all section backgrounds
  * and below section content; its ring color flips per background.
@@ -32,18 +29,10 @@ export function initBackground() {
   gsap.set(lightRings, { autoAlpha: 0 });
   gsap.set(darkRings, { autoAlpha: 0 });
 
-  const items = sections.map((el, index) => {
+  const items = sections.map((el) => {
     const target = normalize(el.dataset.sectionBg) || '#2B3FFF';
-    const prev =
-      index === 0
-        ? target
-        : normalize(sections[index - 1].dataset.sectionBg) || '#2B3FFF';
-    return { el, target, prev, activated: index === 0, trigger: null };
-  });
-
-  // Incoming sections start in the outgoing section's color.
-  items.forEach((item, index) => {
-    gsap.set(item.el, { backgroundColor: index === 0 ? item.target : item.prev });
+    gsap.set(el, { backgroundColor: target });
+    return { el, target, trigger: null };
   });
 
   function setAmbient(color, animate = true) {
@@ -113,33 +102,9 @@ export function initBackground() {
     });
   }
 
-  function setBackground(item, immediate = false) {
-    if (item.activated) return;
-    item.activated = true;
-
-    if (immediate) {
-      gsap.set(item.el, { backgroundColor: item.target });
-      return;
-    }
-    gsap.to(item.el, {
-      backgroundColor: item.target,
-      duration: 0.9,
-      ease: 'power2.out',
-      overwrite: 'auto',
-    });
-  }
-
-  // Runs on every scroll update (including scrollbar drags / jumps): every
-  // section the viewport has reached gets its target color, and the ambient
-  // tint follows the window that currently holds the line.
+  // The ambient tint follows the section under the middle of the viewport.
   function update() {
     const y = window.scrollY;
-
-    items.forEach((item) => {
-      if (item.activated || y < item.trigger.start - 1) return;
-      // A jump that skipped the whole window shouldn't animate offscreen.
-      setBackground(item, y > item.trigger.end);
-    });
 
     const active = activeAt(y);
     if (active && active.target !== ambientColor) {
@@ -154,16 +119,9 @@ export function initBackground() {
     onUpdate: update,
   });
 
-  // Mid-page loads, refreshes and resizes: bring every reached section to its
-  // final color immediately and snap the ambient tint.
+  // Mid-page loads, refreshes and resizes: snap the ambient tint.
   function syncState() {
-    const y = window.scrollY;
-    const active = activeAt(y);
-
-    items.forEach((item) => {
-      const reached = y >= item.trigger.start - 1 || item.trigger.progress >= 1;
-      if (reached) setBackground(item, true);
-    });
+    const active = activeAt(window.scrollY);
 
     const color = active ? active.target : ambientColor || items[0].target;
     ambientColor = color;
