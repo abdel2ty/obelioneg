@@ -1,0 +1,601 @@
+@import "@fontsource/unbounded/latin-500.css";
+@import "@fontsource/unbounded/latin-600.css";
+@import "@fontsource/unbounded/latin-700.css";
+@import "@fontsource/unbounded/latin-800.css";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+
+:root {
+  --blue: #2b3fff;
+  --lime: #d4ff3a;
+  --orange: #ff5a1f;
+  --cream: #f6f3ea;
+  --ink: #0b0b0b;
+  --font-head: "Unbounded", "Trebuchet MS", sans-serif;
+  --font-body: "Poppins", "Segoe UI", sans-serif;
+  --pad: clamp(18px, 4.8vw, 76px);
+  --maxw: 1440px;
+  --header-h: clamp(68px, 9.5vh, 96px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html.is-loading {
+  overflow: hidden;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.is-loading body {
+  overflow: hidden;
+  height: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+strong {
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.site {
+  position: relative;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding: clamp(88px, 11vw, 150px) var(--pad);
+}
+
+.section-head {
+  position: relative;
+  margin-bottom: clamp(38px, 5vw, 72px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(14px, 1.6vw, 22px);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.74rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(2.15rem, 5.6vw, 5.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ---------- Ambient layers ----------
+
+   Sections always paint their own background, so content stays readable even
+   when two sections with different colors share the screen. Once motion boots,
+   the fixed ambient layer sits above every section background (z-index 1) and
+   below section content (direct children get z-index 2), so rings and blobs
+   float across the whole page without affecting legibility. */
+
+.ambient {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.has-live-bg .ambient {
+  display: block;
+}
+
+.site main > section > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ambient__blobs,
+.ambient__rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.blob--a {
+  width: 48vmax;
+  height: 48vmax;
+  top: -19vmax;
+  right: -13vmax;
+  background: radial-gradient(circle at 38% 38%, rgba(212, 255, 58, 0.62), rgba(212, 255, 58, 0) 68%);
+}
+
+.blob--b {
+  width: 46vmax;
+  height: 46vmax;
+  bottom: -22vmax;
+  left: -15vmax;
+  background: radial-gradient(circle at 55% 45%, rgba(43, 63, 255, 0.62), rgba(43, 63, 255, 0) 68%);
+}
+
+.blob--c {
+  width: 28vmax;
+  height: 28vmax;
+  top: 40%;
+  left: 52%;
+  opacity: 0.3;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 90, 31, 0.5), rgba(255, 90, 31, 0) 68%);
+}
+
+.ambient__rings {
+  color: rgba(246, 243, 234, 0.2);
+}
+
+.ambient__rings--dark {
+  color: rgba(43, 63, 255, 0.22);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.orb {
+  position: absolute;
+  display: block;
+  will-change: transform;
+}
+
+.orb__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.orb__inner--dashed {
+  border-style: dashed;
+}
+
+.orb--1 {
+  width: 38vmax;
+  height: 38vmax;
+  top: 7vh;
+  right: -12vmax;
+}
+
+.orb--2 {
+  width: 20vmax;
+  height: 20vmax;
+  top: 58vh;
+  left: -6vmax;
+}
+
+.orb--3 {
+  width: 10vmax;
+  height: 10vmax;
+  top: 15vh;
+  left: 43vw;
+}
+
+.orb--4 {
+  width: 26vmax;
+  height: 26vmax;
+  bottom: -11vmax;
+  right: 22vw;
+}
+
+/* ---------- Preloader ---------- */
+
+.preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--lime);
+  clip-path: circle(150% at 50% 50%);
+}
+
+.is-loading .preloader {
+  display: flex;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vh, 34px);
+  padding: 24px;
+  text-align: center;
+}
+
+.preloader__logo {
+  width: clamp(132px, 25vmin, 212px);
+  height: auto;
+  overflow: visible;
+}
+
+.preloader__ring {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 53;
+}
+
+.is-loading .preloader__ring {
+  stroke-dasharray: 461.8;
+  stroke-dashoffset: 461.8;
+}
+
+.preloader__eyes circle {
+  fill: var(--cream);
+}
+
+.is-loading .preloader__eyes .eye__blink {
+  transform: scaleY(0);
+}
+
+.preloader__word {
+  margin: 0;
+  padding-left: 0.42em;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(0.82rem, 2.2vmin, 1.05rem);
+  line-height: 1;
+  letter-spacing: 0.42em;
+  color: var(--cream);
+}
+
+.is-loading .preloader__word {
+  opacity: 0;
+}
+
+/* ---------- Brand + eye helpers ---------- */
+
+.eye {
+  will-change: transform;
+}
+
+.eye__blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ---------- Scroll progress ---------- */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 11000;
+  pointer-events: none;
+}
+
+.progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--lime) 0%, var(--orange) 100%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.is-loading .progress {
+  opacity: 0;
+}
+
+/* ---------- Custom cursor ---------- */
+
+.cursor {
+  display: none;
+}
+
+.has-cursor .cursor {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 11500;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  will-change: transform;
+}
+
+.has-cursor .cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__ring,
+.cursor__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+
+.cursor__ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1.5px solid #fff;
+  transition: transform 0.35s var(--ease-out), background-color 0.35s var(--ease-out);
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #fff;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.cursor.is-active .cursor__ring {
+  transform: scale(1.65);
+  background-color: rgba(212, 255, 58, 0.12);
+}
+
+.cursor.is-active .cursor__dot {
+  transform: scale(0.5);
+}
+
+.has-cursor,
+.has-cursor a,
+.has-cursor button {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 9px 9px 9px clamp(22px, 2.2vw, 30px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(0.78rem, 1vw, 0.9rem);
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+/* Two-tone ring: readable on blue, ink, cream and lime alike. */
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--cream);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--lime);
+  filter: blur(18px);
+  opacity: 0.36;
+  animation: btnPulse 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn__label {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  pointer-events: none;
+}
+
+.btn__icon {
+  position: relative;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  pointer-events: none;
+}
+
+.btn__icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn__clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.16);
+  pointer-events: none;
+  transform: scale(0);
+}
+
+@keyframes btnPulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn::before {
+    animation: none;
+    opacity: 0.32;
+  }
+
+  .is-loading .preloader {
+    display: none;
+  }
+}
