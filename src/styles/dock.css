@@ -11,12 +11,10 @@
   padding: 6px;
   border: 1px solid rgba(246, 243, 234, 0.14);
   border-radius: 999px;
-  background: rgba(11, 11, 11, 0.86);
+  background: rgba(11, 11, 11, 0.94);
   color: var(--cream);
   font-family: var(--font-head);
   box-shadow: 0 16px 40px rgba(11, 11, 11, 0.3);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   visibility: hidden;
   opacity: 0;
   transform: translateY(-160%);

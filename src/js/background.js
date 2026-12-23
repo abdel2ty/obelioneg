@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { isFinePointer, prefersReduced, qs, qsa } from './utils.js';
+import { prefersReduced, qs, qsa } from './utils.js';
 
 const LIGHT_BACKGROUNDS = new Set(['#F6F3EA', '#D4FF3A']);
 const normalize = (value) => (value || '').trim().toUpperCase();
@@ -130,85 +130,4 @@ export function initBackground() {
 
   syncState();
   ScrollTrigger.addEventListener('refresh', syncState);
-
-  // ---- Floating rings + blobs (slow, continuous) ----
-  qsa('.orb__inner').forEach((inner, index) => {
-    gsap.to(inner, {
-      x: gsap.utils.random(-22, 22),
-      y: gsap.utils.random(-30, 30),
-      rotate: gsap.utils.random(-14, 14),
-      duration: gsap.utils.random(8, 13),
-      ease: 'sine.inOut',
-      yoyo: true,
-      repeat: -1,
-      delay: index * 0.22,
-    });
-  });
-
-  gsap.to('.blob--a', {
-    xPercent: -7,
-    yPercent: 8,
-    scale: 1.08,
-    duration: 16,
-    ease: 'sine.inOut',
-    yoyo: true,
-    repeat: -1,
-  });
-  gsap.to('.blob--b', {
-    xPercent: 8,
-    yPercent: -9,
-    scale: 1.1,
-    duration: 19,
-    ease: 'sine.inOut',
-    yoyo: true,
-    repeat: -1,
-  });
-  gsap.to('.blob--c', {
-    xPercent: -10,
-    yPercent: -12,
-    scale: 1.15,
-    duration: 13,
-    ease: 'sine.inOut',
-    yoyo: true,
-    repeat: -1,
-  });
-
-  // ---- Scroll parallax on the floating rings ----
-  const site = qs('.site');
-  qsa('.orb').forEach((orb) => {
-    const speed = parseFloat(orb.dataset.parallax || '0');
-    gsap.to(orb, {
-      yPercent: speed * 120,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: site,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
-    });
-  });
-
-  // ---- Pointer parallax (fine pointers only) ----
-  if (isFinePointer()) {
-    const ringX = gsap.quickTo([lightRings, darkRings], 'x', { duration: 0.9, ease: 'power3' });
-    const ringY = gsap.quickTo([lightRings, darkRings], 'y', { duration: 0.9, ease: 'power3' });
-    const blobX = gsap.quickTo(blobs, 'x', { duration: 1.1, ease: 'power3' });
-    const blobY = gsap.quickTo(blobs, 'y', { duration: 1.1, ease: 'power3' });
-
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        if (event.pointerType === 'touch') return;
-        const nx = (event.clientX / window.innerWidth - 0.5) * 2;
-        const ny = (event.clientY / window.innerHeight - 0.5) * 2;
-        ringX(nx * 20);
-        ringY(ny * 14);
-        blobX(-nx * 34);
-        blobY(-ny * 24);
-      },
-      { passive: true },
-    );
-  }
 }

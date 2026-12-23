@@ -50,6 +50,7 @@ function initPilotEmblem() {
       ease: 'none',
       repeat: -1,
       transformOrigin: '50% 50%',
+      scrollTrigger: { trigger: section, toggleActions: 'play pause resume pause' },
     });
   }
 
@@ -60,6 +61,7 @@ function initPilotEmblem() {
       ease: 'none',
       repeat: -1,
       transformOrigin: '50% 50%',
+      scrollTrigger: { trigger: section, toggleActions: 'play pause resume pause' },
     });
   }
 

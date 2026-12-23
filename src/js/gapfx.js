@@ -3,9 +3,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReduced, qs, qsa } from './utils.js';
 
 /**
- * Living backgrounds for The Gap: one canvas per scene, each drawing its own idea.
- * silos: two swarms that never mix · journey: signals that die halfway
- * experience: a 3D land split by a rift · idea: a sunburst with orbits
+ * Backgrounds for The Gap. Only the journey is animated; experience and idea
+ * are painted once per resize so they cost nothing while scrolling.
+ * * experience: a 3D land split by a rift · idea: a sunburst with orbits
  */
 const TAU = Math.PI * 2;
 const BLUE = '43,63,255';
@@ -39,57 +39,6 @@ function line(ctx, x1, y1, x2, y2) {
 }
 
 const SCENES = {
-  silos() {
-    const dust = Array.from({ length: 90 }, (_, i) => ({ k: i % 3, u: rand(-1, 1), v: Math.random(), s: rand(0.02, 0.07) }));
-    const COLORS = [BLUE, LIME, ORANGE];
-    return (ctx, { w, h, cx, cy, sw, t, mouse }) => {
-      const floor = cy + sw * 0.4;
-      const sway = mouse.active ? (mouse.x / w - 0.5) * 30 : 0;
-
-      // A floor running to the horizon.
-      ctx.lineWidth = 1;
-      for (let i = -14; i <= 14; i += 1) {
-        ctx.strokeStyle = rgba(CREAM, 0.09);
-        line(ctx, cx + i * 36 - sway, floor - 60, cx + i * 190 - sway * 3, h);
-      }
-      for (let i = 0; i < 9; i += 1) {
-        const k = ((i + (t * 0.25) % 1) / 9) ** 2;
-        ctx.strokeStyle = rgba(CREAM, 0.14 * k);
-        line(ctx, 0, floor - 60 + k * (h - floor + 60), w, floor - 60 + k * (h - floor + 60));
-      }
-
-      // One spotlight per silo; their light and dust never mix.
-      COLORS.forEach((color, k) => {
-        const x = cx + (k - 1) * sw * 0.35;
-        const half = sw * 0.155;
-        const beam = ctx.createLinearGradient(0, 0, 0, floor);
-        beam.addColorStop(0, rgba(color, 0.04));
-        beam.addColorStop(1, rgba(color, 0.34 + 0.06 * Math.sin(t * 1.4 + k * 2)));
-        ctx.fillStyle = beam;
-        ctx.beginPath();
-        ctx.moveTo(x - half * 0.2 + sway, 0);
-        ctx.lineTo(x + half * 0.2 + sway, 0);
-        ctx.lineTo(x + half, floor);
-        ctx.lineTo(x - half, floor);
-        ctx.fill();
-        for (let r = 0; r < 4; r += 1) {
-          const p = (r / 4 + t * 0.18 + k * 0.1) % 1;
-          ctx.beginPath();
-          ctx.ellipse(x, floor, half * (0.7 + p), half * (0.7 + p) * 0.24, 0, 0, TAU);
-          ctx.strokeStyle = rgba(color, 0.75 * (1 - p));
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-        dust.filter((d) => d.k === k).forEach((d) => {
-          const v = (d.v + t * d.s) % 1;
-          const y = floor * (1 - v);
-          const spread = half * (0.2 + 0.8 * (y / floor));
-          dot(ctx, x + d.u * spread + sway * (1 - y / floor), y, 1.8, rgba(color, Math.sin(v * Math.PI)));
-        });
-      });
-    };
-  },
-
   journey() {
     const stars = Array.from({ length: 110 }, () => [Math.random(), Math.random(), rand(0.6, 2)]);
     const SIGNS = [[3, 'Problem', -1], [7, 'Lessons', 1], [11, 'Quizzes', -1], [15, 'Certificate', 1]];
@@ -227,7 +176,8 @@ const SCENES = {
         ctx.lineWidth = Math.max(1, 6 * q.k);
         ctx.strokeStyle = rgba(CREAM, 0.8);
         line(ctx, x, q.y, x, top);
-        if (size > 4) pill(ctx, text, x, top, size, rgba(CREAM, 1), '#0b0b0b');
+        const passed = z <= cam + FEET + 0.3;
+        if (size > 4) pill(ctx, passed ? `✓ ${text}` : text, x, top, size, rgba(passed ? LIME : CREAM, 1), '#0b0b0b');
         ctx.globalAlpha = 1;
       });
 
@@ -347,7 +297,8 @@ const SCENES = {
 
 export function initGapFx() {
   const reduced = prefersReduced();
-  const panels = qsa('[data-chasm]');
+  const panels = qsa('[data-chasm]').filter((panel) => qs('.chasm__fx', panel));
+  const all = qsa('[data-chasm]');
 
   const items = panels.map((panel, index) => {
     const canvas = qs('.chasm__fx', panel);
@@ -356,7 +307,8 @@ export function initGapFx() {
       panel,
       canvas,
       ctx: canvas.getContext('2d'),
-      next: panels[index + 1],
+      next: all[all.indexOf(panel) + 1],
+      live: !reduced && panel.dataset.chasm === 'journey',
       draw: SCENES[panel.dataset.chasm](),
       state: { sw: 0, p: reduced ? 0.6 : 0, w: 0, h: 0, cx: 0, cy: 0, t: 0, dt: 0, mouse: { x: -999, y: -999, active: false } },
       visible: false,
@@ -365,7 +317,7 @@ export function initGapFx() {
     item.resize = () => {
       const w = panel.clientWidth;
       const h = panel.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -378,7 +330,8 @@ export function initGapFx() {
         cy: b.top - a.top + b.height / 2,
         sw: b.width,
       });
-      if (reduced) item.render(0);
+      if (!item.live) item.state.t = 2;
+      item.render(0);
     };
 
     item.render = (dt) => {
@@ -387,18 +340,6 @@ export function initGapFx() {
       item.ctx.clearRect(0, 0, item.state.w, item.state.h);
       item.draw(item.ctx, item.state);
     };
-
-    panel.addEventListener('pointermove', (event) => {
-      const rect = panel.getBoundingClientRect();
-      Object.assign(item.state.mouse, {
-        x: event.clientX - rect.left,
-        y: event.clientY - rect.top,
-        active: true,
-      });
-    }, { passive: true });
-    panel.addEventListener('pointerleave', () => {
-      Object.assign(item.state.mouse, { x: -999, y: -999, active: false });
-    });
 
     new ResizeObserver(item.resize).observe(panel);
     new IntersectionObserver(([entry]) => {
@@ -416,26 +357,22 @@ export function initGapFx() {
       });
     }
 
-    // The giant outlined word drifts against the scroll.
-    if (!reduced) {
-      gsap.fromTo(qs('.chasm__word', panel), { xPercent: 12 }, {
-        xPercent: -22,
-        ease: 'none',
-        scrollTrigger: { trigger: panel, start: 'top bottom', end: '+=250%', scrub: true },
-      });
-    }
-
     return item;
   });
 
-  if (reduced) return;
-
+  // 30 frames a second is plenty for the road, and only while it is on screen.
+  const live = items.filter((item) => item.live);
+  let pending = 0;
   gsap.ticker.add((time, delta) => {
-    items.forEach((item) => {
+    pending += delta;
+    if (pending < 32) return;
+    const dt = Math.min(pending / 1000, 0.05);
+    pending = 0;
+    live.forEach((item) => {
       if (!item.visible) return;
       // Skip a scene that the next one has fully covered.
       if (item.next && item.next.getBoundingClientRect().top <= 1) return;
-      item.render(Math.min(delta / 1000, 0.05));
+      item.render(dt);
     });
   });
 }

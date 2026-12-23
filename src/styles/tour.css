@@ -1,0 +1,78 @@
+/* ---------- Self-playing tour ---------- */
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(11, 11, 11, 0.72);
+  animation: tour-in 0.35s ease both;
+}
+
+.tour__card {
+  display: flex;
+  width: min(100%, 420px);
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 5vw, 36px);
+  border-radius: 28px;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: center;
+}
+
+.tour__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.tour__text { margin: 0 0 6px; line-height: 1.5; }
+
+.tour button,
+.tourbar button {
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tour__play { min-height: 54px; background: var(--blue); color: var(--cream); }
+.tour__skip { min-height: 46px; background: transparent; color: var(--ink); text-decoration: underline; }
+
+.tourbar {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 9100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 0 0 1px rgba(246, 243, 234, 0.2);
+  translate: -50% 0;
+}
+
+.tourbar__toggle { min-width: 104px; min-height: 40px; background: var(--lime); color: var(--ink); }
+.tourbar__close { width: 40px; height: 40px; background: transparent; color: var(--cream); }
+.tourbar__track { width: clamp(80px, 18vw, 180px); height: 4px; overflow: hidden; border-radius: 4px; background: rgba(246, 243, 234, 0.2); }
+.tourbar__track span { display: block; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+
+/* The chapter dock sits at the bottom on small screens. */
+@media (max-width: 899px) {
+  .tourbar { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+@keyframes tour-in {
+  from { opacity: 0; }
+}

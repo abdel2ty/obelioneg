@@ -102,7 +102,13 @@ export function initMarquee(lenis) {
     zone.addEventListener('lostpointercapture', release);
   }
 
+  let onScreen = false;
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+  }).observe(zone);
+
   gsap.ticker.add((time, deltaTime) => {
+    if (!onScreen) return;
     const dt = Math.min(deltaTime || 16.67, 50) / 1000;
     boost *= Math.pow(0.9, dt * 60);
     fling *= Math.pow(0.94, dt * 60);

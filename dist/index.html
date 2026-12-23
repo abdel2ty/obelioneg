@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2B3FFF" />
+    <meta
+      name="description"
+      content="OBELION brings people from different fields into one team to build a real venture from zero. One team. One venture. 12 weeks."
+    />
+    <title>OBELION — Building Ventures. Developing Builders.</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('is-loading');
+          window.setTimeout(function () {
+            root.classList.remove('is-loading');
+          }, 7000);
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BnxbOCmW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BB4cmogv.css">
+  </head>
+  <body>
+    <!-- Logo + icon sprite -->
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-silos" viewBox="0 0 48 48">
+        <rect x="4" y="15" width="10" height="26" rx="5" />
+        <rect x="19" y="7" width="10" height="26" rx="5" />
+        <rect x="34" y="19" width="10" height="26" rx="5" />
+        <path d="M9 7v2M24 41v2M39 11v2" />
+      </symbol>
+      <symbol id="i-journey" viewBox="0 0 48 48">
+        <circle cx="7" cy="39" r="3.5" />
+        <path d="M12 37c8 0 8-11 16-11s7 8 14 4" stroke-dasharray="3 6" />
+        <path d="M35 35l11-7-6-10" />
+        <circle cx="39" cy="13" r="3.5" />
+      </symbol>
+      <symbol id="i-briefcase" viewBox="0 0 48 48">
+        <rect x="5" y="14" width="38" height="27" rx="6" />
+        <path d="M17 14v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3" />
+        <path d="M5 25h38" />
+        <rect x="20" y="21" width="8" height="8" rx="2" />
+      </symbol>
+      <symbol id="i-idea" viewBox="0 0 48 48">
+        <path d="M18 34h12M20 40h8" />
+        <path d="M24 4a13.5 13.5 0 0 0-8.5 24c1.6 1.3 2.2 2.8 2.2 4.3h12.6c0-1.5.6-3 2.2-4.3A13.5 13.5 0 0 0 24 4Z" />
+        <path d="M24 15v9M20 19h8" />
+      </symbol>
+      <symbol id="i-people" viewBox="0 0 48 48">
+        <circle cx="17" cy="15" r="6" />
+        <circle cx="34" cy="18" r="5" />
+        <path d="M5 41c0-8 5-13 12-13s12 5 12 13" />
+        <path d="M30 41c0-6 3-11 8-11s7 4 7 9" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 48 48">
+        <circle cx="21" cy="21" r="13" />
+        <path d="M31 31l11 11" />
+        <path d="M15 21h12M21 15v12" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 48 48">
+        <path d="M6 6v36h36" />
+        <path d="M12 33l9-10 7 6 12-15" />
+        <circle cx="12" cy="33" r="2.6" />
+        <circle cx="21" cy="23" r="2.6" />
+        <circle cx="28" cy="29" r="2.6" />
+        <circle cx="40" cy="14" r="2.6" />
+      </symbol>
+      <symbol id="i-plan" viewBox="0 0 48 48">
+        <path d="M6 12l12-6 12 6 12-6v30l-12 6-12-6-12 6V12Z" />
+        <path d="M18 6v30M30 12v30" />
+      </symbol>
+      <symbol id="i-build" viewBox="0 0 48 48">
+        <rect x="5" y="27" width="17" height="16" rx="3.5" />
+        <rect x="26" y="27" width="17" height="16" rx="3.5" />
+        <rect x="15.5" y="6" width="17" height="16" rx="3.5" />
+        <path d="M24 22v5" />
+      </symbol>
+      <symbol id="i-test" viewBox="0 0 48 48">
+        <path d="M8 7h32a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H23L12 42V33H8a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z" />
+        <path d="M15 20h.01M24 20h.01M33 20h.01" stroke-width="5" />
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 48 48">
+        <path d="M11 44V5" />
+        <path d="M11 8c7-5 13 4 25-1v18c-12 5-18-4-25 1" />
+        <circle cx="11" cy="5" r="2.6" />
+      </symbol>
+      <symbol id="i-role" viewBox="0 0 48 48">
+        <rect x="6" y="9" width="36" height="32" rx="7" />
+        <circle cx="19" cy="21" r="5" />
+        <path d="M11 35c1.2-4.5 4.2-7 8-7s6.8 2.5 8 7" />
+        <path d="M31 20l3.5 3.5L41 17" />
+      </symbol>
+      <symbol id="i-feedback" viewBox="0 0 48 48">
+        <path d="M6 7h24a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H18l-8 8v-8H6a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z" />
+        <path d="M32 19h9a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-2v6l-7-6h-7a5 5 0 0 1-5-5v-2" />
+      </symbol>
+      <symbol id="i-network" viewBox="0 0 48 48">
+        <circle cx="24" cy="9" r="5.5" />
+        <circle cx="8" cy="38" r="5.5" />
+        <circle cx="40" cy="38" r="5.5" />
+        <path d="M21 13.5L10.5 33M27 13.5L37.5 33M13.5 38h21" />
+      </symbol>
+      <symbol id="i-portfolio" viewBox="0 0 48 48">
+        <rect x="5" y="13" width="38" height="28" rx="6" />
+        <path d="M17 13V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v4" />
+        <path d="M5 25h38" />
+        <rect x="20" y="21" width="8" height="8" rx="2" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 48 48">
+        <path
+          d="M24 3c1.7 12.8 7.2 18.3 21 21-13.8 2.7-19.3 8.2-21 21-1.7-12.8-7.2-18.3-21-21C16.8 21.3 22.3 15.8 24 3Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" />
+      </symbol>
+    </svg>
+
+    <!-- Preloader: the prologue -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <span class="preloader__orbit"></span>
+      <p class="preloader__tag">Building Ventures. Developing Builders.</p>
+      <p class="preloader__count"><span data-pre-count>00</span><span class="preloader__sep">/</span>100</p>
+      <div class="preloader__inner">
+        <svg class="preloader__logo" viewBox="-120 -120 240 240">
+          <circle class="preloader__ring" cx="0" cy="0" r="73.5" />
+          <g class="preloader__eyes">
+            <g data-eye>
+              <circle class="eye__blink" cx="-16" cy="0" r="12.5" />
+            </g>
+            <g data-eye>
+              <circle class="eye__blink" cx="16" cy="0" r="12.5" />
+            </g>
+          </g>
+        </svg>
+        <p class="preloader__word">OBELION</p>
+      </div>
+    </div>
+
+    <!-- Ambient background -->
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__blobs">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+        <span class="blob blob--c"></span>
+      </div>
+      <div class="ambient__rings ambient__rings--light">
+        <span class="orb orb--1" data-parallax="0.35"><span class="orb__inner"></span></span>
+        <span class="orb orb--2" data-parallax="-0.25"><span class="orb__inner orb__inner--dashed"></span></span>
+        <span class="orb orb--3" data-parallax="0.6"><span class="orb__inner"></span></span>
+        <span class="orb orb--4" data-parallax="-0.45"><span class="orb__inner"></span></span>
+      </div>
+      <div class="ambient__rings ambient__rings--dark">
+        <span class="orb orb--1" data-parallax="0.35"><span class="orb__inner"></span></span>
+        <span class="orb orb--2" data-parallax="-0.25"><span class="orb__inner orb__inner--dashed"></span></span>
+        <span class="orb orb--3" data-parallax="0.6"><span class="orb__inner"></span></span>
+        <span class="orb orb--4" data-parallax="-0.45"><span class="orb__inner"></span></span>
+      </div>
+    </div>
+
+    <!-- Film grain (enabled with motion) -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Scroll progress -->
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+    <!-- Chapter reel: cinematic wayfinding, not navigation -->
+    <aside class="reel" aria-hidden="true">
+      <ol class="reel__list">
+        <li class="reel__item" data-reel="0"><span class="reel__label"><span class="reel__num">00</span><span class="reel__name">Obelion</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="1"><span class="reel__label"><span class="reel__num">01</span><span class="reel__name">The gap</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="2"><span class="reel__label"><span class="reel__num">02</span><span class="reel__name">How it works</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="3"><span class="reel__label"><span class="reel__num">03</span><span class="reel__name">The 12-week journey</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="4"><span class="reel__label"><span class="reel__num">04</span><span class="reel__name">Who can join</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="5"><span class="reel__label"><span class="reel__num">05</span><span class="reel__name">What you get</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="6"><span class="reel__label"><span class="reel__num">06</span><span class="reel__name">The pilot cohort</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="7"><span class="reel__label"><span class="reel__num">07</span><span class="reel__name">Honest answers</span></span><i class="reel__tick"></i></li>
+        <li class="reel__item" data-reel="8"><span class="reel__label"><span class="reel__num">08</span><span class="reel__name">12 weeks</span></span><i class="reel__tick"></i></li>
+      </ol>
+    </aside>
+
+    <!-- Custom cursor -->
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span>
+      <span class="cursor__dot"></span>
+    </div>
+
+    <div class="site">
+      <main>
+        <!-- 1. HERO -->
+        <section class="hero" id="hero" data-section-bg="#2B3FFF" aria-labelledby="hero-title">
+          <span class="hero__watermark" aria-hidden="true">Obelion</span>
+          <header class="hero__head">
+            <div class="brand">
+              <svg class="brand__mark js-eyes" viewBox="-120 -120 240 240" aria-hidden="true">
+                <path
+                  class="brand__ring"
+                  fill-rule="evenodd"
+                  d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                />
+                <g class="eye" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g>
+                <g class="eye" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g>
+              </svg>
+              <span class="brand__name">OBELION</span>
+            </div>
+            <p class="hero__tag">Building Ventures. Developing Builders.</p>
+          </header>
+
+          <div class="hero__body">
+            <div class="hero__grid">
+              <h1 class="hero__title" id="hero-title">
+                <span class="hero__lines">
+                  <span class="hero__line"><span class="hero__line-in">Don't just</span></span>
+                  <span class="hero__line"><span class="hero__line-in">learn how</span></span>
+                  <span class="hero__line"><span class="hero__line-in">c<span class="eye-o"><svg class="js-eyes" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false"><path class="eye-o__ring" fill-rule="evenodd" d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z" /><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g></svg><span class="sr-only">o</span></span>mpanies work.</span></span>
+                  <span class="hero__line hero__line--hl">
+                    <span class="hero__highlight">
+                      <span class="hero__highlight-bg" aria-hidden="true"></span>
+                      <span class="hero__highlight-text">Build one.</span>
+                    </span>
+                  </span>
+                </span>
+              </h1>
+
+              <p class="hero__sub">
+                OBELION brings people from different fields into one team to build a real venture from
+                zero.
+              </p>
+
+              <div class="hero__actions">
+                <a
+                  class="btn btn--lime js-magnetic"
+                  href="https://register.example.com"
+                  data-register
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="btn__label">Apply now</span>
+                  <span class="btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+                  </span>
+                </a>
+              </div>
+
+              <div class="hero__mascot" aria-hidden="true">
+                <span class="hero__orbit hero__orbit--a"></span>
+                <span class="hero__orbit hero__orbit--b"></span>
+                <span class="hero__orbit-dot"></span>
+                <svg class="hero__seal" viewBox="-120 -120 240 240">
+                  <defs>
+                    <path id="hero-seal-path" d="M 0 -105 a 105 105 0 1 1 0 210 a 105 105 0 1 1 0 -210" />
+                  </defs>
+                  <text>
+                    <textPath href="#hero-seal-path" startOffset="0" textLength="658" lengthAdjust="spacing">ONE TEAM · ONE VENTURE · 12 WEEKS · ONE TEAM · ONE VENTURE · 12 WEEKS ·</textPath>
+                  </text>
+                </svg>
+                <svg class="mascot js-eyes" viewBox="-120 -120 240 240">
+                  <path
+                    class="mascot__ring"
+                    fill-rule="evenodd"
+                    d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                  />
+                  <g class="eye" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g>
+                  <g class="eye" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__scroll" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- 2. THE GAP -->
+        <section class="gap section" id="gap" data-section-bg="#F6F3EA" aria-labelledby="gap-title">
+          <svg class="gap__fracture" viewBox="-150 -150 300 300" aria-hidden="true" focusable="false">
+            <g class="gap__fracture-rotor">
+              <path class="gap__fracture-arc gap__fracture-arc--blue" d="M -35.7 -114.6 A 120 120 0 0 1 82.4 -87.2" />
+              <path class="gap__fracture-arc gap__fracture-arc--ink" d="M 94.7 -73.7 A 120 120 0 0 1 94.7 73.7" />
+              <path class="gap__fracture-arc gap__fracture-arc--lime" d="M 82.4 87.2 A 120 120 0 0 1 -35.7 114.6" />
+              <path class="gap__fracture-arc gap__fracture-arc--orange" d="M -52.7 108.8 A 120 120 0 0 1 -114.1 -38.9" />
+            </g>
+            <circle class="gap__fracture-core" r="44" />
+            <circle class="gap__fracture-dot" cx="0" cy="-120" r="4.5" />
+          </svg>
+          <div class="container">
+            <header class="section-head" data-reveal="head">
+              <p class="eyebrow">01</p>
+              <h2 class="section-title" id="gap-title">The gap</h2>
+              <span class="gap__meter" aria-hidden="true"><b data-gap-meter>01</b><i>/</i>04</span>
+            </header>
+
+            <div class="gap__stack">
+              <article class="gap-card gap-card--blue" style="--i: 0" data-gap-card>
+                <div class="gap-card__tilt">
+                  <div class="gap-card__top">
+                    <span class="gap-card__num">01</span>
+                    <span class="gap-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-silos" /></svg>
+                    </span>
+                  </div>
+                  <div class="gap-card__body">
+                    <h3 class="gap-card__title">Learning in silos</h3>
+                    <p class="gap-card__text">
+                      Developers learn with developers, marketers with marketers.
+                    </p>
+                  </div>
+                  <span class="gap-card__shard" aria-hidden="true"></span>
+                </div>
+              </article>
+
+              <article class="gap-card gap-card--ink" style="--i: 1" data-gap-card>
+                <div class="gap-card__tilt">
+                  <div class="gap-card__top">
+                    <span class="gap-card__num">02</span>
+                    <span class="gap-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-journey" /></svg>
+                    </span>
+                  </div>
+                  <div class="gap-card__body">
+                    <h3 class="gap-card__title">No full journey</h3>
+                    <p class="gap-card__text">Courses rarely take you from problem to real users.</p>
+                  </div>
+                  <span class="gap-card__shard" aria-hidden="true"></span>
+                </div>
+              </article>
+
+              <article class="gap-card gap-card--lime" style="--i: 2" data-gap-card>
+                <div class="gap-card__tilt">
+                  <div class="gap-card__top">
+                    <span class="gap-card__num">03</span>
+                    <span class="gap-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-briefcase" /></svg>
+                    </span>
+                  </div>
+                  <div class="gap-card__body">
+                    <h3 class="gap-card__title">Experience gap</h3>
+                    <p class="gap-card__text">Employers want experience that is hard to get.</p>
+                  </div>
+                  <span class="gap-card__shard" aria-hidden="true"></span>
+                </div>
+              </article>
+
+              <article class="gap-card gap-card--paper" style="--i: 3" data-gap-card>
+                <div class="gap-card__tilt">
+                  <div class="gap-card__top">
+                    <span class="gap-card__num">04</span>
+                    <span class="gap-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-idea" /></svg>
+                    </span>
+                  </div>
+                  <div class="gap-card__body">
+                    <h3 class="gap-card__title">An idea is not a business</h3>
+                    <p class="gap-card__text">It needs customers, product, sales and money.</p>
+                  </div>
+                  <span class="gap-card__shard" aria-hidden="true"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. HOW IT WORKS -->
+        <section class="how" id="how" data-section-bg="#0B0B0B" aria-labelledby="how-title">
+          <div class="how__sticky">
+            <span class="how__watermark" aria-hidden="true">How it works</span>
+            <div class="how__inner container">
+              <header class="section-head how__head" data-reveal="head">
+                <p class="eyebrow">02</p>
+                <h2 class="section-title" id="how-title">How it works</h2>
+              </header>
+
+              <div class="how__stage" aria-hidden="true">
+                <span class="how__ticks"></span>
+                <svg class="how__arcs" viewBox="-170 -170 340 340">
+                  <g class="how__arcs-rotor">
+                    <circle class="how__arc how__arc--lime" r="136" pathLength="100" transform="rotate(-90)" />
+                    <circle class="how__arc how__arc--blue" r="136" pathLength="100" transform="rotate(34)" />
+                    <circle class="how__arc how__arc--orange" r="136" pathLength="100" transform="rotate(164)" />
+                  </g>
+                </svg>
+                <span class="how__halo"></span>
+                <svg class="how-ring how-ring--1" viewBox="-110 -110 220 220">
+                  <circle cx="0" cy="0" r="73.5" />
+                </svg>
+                <svg class="how-ring how-ring--2" viewBox="-110 -110 220 220">
+                  <circle cx="0" cy="0" r="73.5" />
+                </svg>
+                <svg class="how-ring how-ring--3" viewBox="-110 -110 220 220">
+                  <circle cx="0" cy="0" r="73.5" />
+                </svg>
+                <div class="how__eyes">
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="how__pulse"></span>
+                <span class="how__shock how__shock--a"></span>
+                <span class="how__shock how__shock--b"></span>
+              </div>
+
+              <ol class="how__steps">
+                <li class="how-step" data-how-step>
+                  <span class="how-step__num">1</span>
+                  <p class="how-step__text">Join a cohort.</p>
+                </li>
+                <li class="how-step" data-how-step>
+                  <span class="how-step__num">2</span>
+                  <p class="how-step__text">Form one cross-functional team.</p>
+                </li>
+                <li class="how-step" data-how-step>
+                  <span class="how-step__num">3</span>
+                  <p class="how-step__text">
+                    Build a new venture from zero.
+                    <span class="how-step__sub">Every cohort starts a new one.</span>
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. THE 12-WEEK JOURNEY -->
+        <section class="journey" id="journey" data-section-bg="#D4FF3A" aria-labelledby="journey-title">
+          <div class="journey__pin">
+            <div class="journey__viewport">
+              <div class="journey__backdrop" aria-hidden="true"><span>12 weeks</span></div>
+              <div class="journey__track">
+                <header class="journey__intro">
+                  <p class="eyebrow">03</p>
+                  <h2 class="section-title" id="journey-title">The 12-week journey</h2>
+                  <span class="journey__intro-ring" aria-hidden="true">
+                    <svg class="js-eyes" viewBox="-120 -120 240 240">
+                      <path
+                        fill-rule="evenodd"
+                        d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                      />
+                      <g class="eye" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g>
+                      <g class="eye" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g>
+                    </svg>
+                  </span>
+                </header>
+
+                <div class="journey__list">
+                  <div class="journey__vrail" aria-hidden="true">
+                    <span class="journey__vline"></span>
+                    <span class="journey__vfill"></span>
+                    <span class="journey__vring">
+                      <svg viewBox="-120 -120 240 240">
+                        <path
+                          fill-rule="evenodd"
+                          d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                        />
+                        <circle cx="-16" cy="0" r="12.5" />
+                        <circle cx="16" cy="0" r="12.5" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <article class="milestone milestone--ink">
+                    <p class="milestone__week">Week 1</p>
+                    <h3 class="milestone__title">Meet your team</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-people" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">01</span>
+                  </article>
+
+                  <article class="milestone milestone--blue">
+                    <p class="milestone__week">Weeks 2-3</p>
+                    <h3 class="milestone__title">Discover the problem</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-search" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">02</span>
+                  </article>
+
+                  <article class="milestone milestone--cream">
+                    <p class="milestone__week">Weeks 4-5</p>
+                    <h3 class="milestone__title">Validate and model</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-chart" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">03</span>
+                  </article>
+
+                  <article class="milestone milestone--ink">
+                    <p class="milestone__week">Week 6</p>
+                    <h3 class="milestone__title">Plan</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-plan" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">04</span>
+                  </article>
+
+                  <article class="milestone milestone--blue">
+                    <p class="milestone__week">Weeks 7-9</p>
+                    <h3 class="milestone__title">Build the MVP</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-build" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">05</span>
+                  </article>
+
+                  <article class="milestone milestone--cream">
+                    <p class="milestone__week">Weeks 10-11</p>
+                    <h3 class="milestone__title">Test with real users</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-test" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">06</span>
+                  </article>
+
+                  <article class="milestone milestone--ink">
+                    <p class="milestone__week">Week 12</p>
+                    <h3 class="milestone__title">Review and graduate</h3>
+                    <span class="milestone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48"><use href="#i-flag" /></svg>
+                    </span>
+                    <span class="milestone__ghost" aria-hidden="true">07</span>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey__rail" aria-hidden="true">
+              <div class="journey__ruler">
+                <span class="journey__ruler-line"></span>
+                <span class="journey__ruler-mark"></span>
+              </div>
+              <span class="journey__rail-line"></span>
+              <span class="journey__rail-fill"></span>
+              <span class="journey__rail-ring">
+                <svg viewBox="-120 -120 240 240">
+                  <path
+                    fill-rule="evenodd"
+                    d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                  />
+                  <circle cx="-16" cy="0" r="12.5" />
+                  <circle cx="16" cy="0" r="12.5" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. WHO CAN JOIN -->
+        <section class="who" id="who" data-section-bg="#2B3FFF" aria-labelledby="who-title">
+          <span class="who__watermark" aria-hidden="true">One team · One venture · 12 weeks</span>
+          <span class="who__scan" aria-hidden="true"></span>
+          <div class="container">
+            <header class="section-head who__head" data-reveal="head">
+              <p class="eyebrow">04</p>
+              <h2 class="section-title" id="who-title">WH<span class="eye-o"><svg class="js-eyes" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false"><path class="eye-o__ring" fill-rule="evenodd" d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z" /><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g></svg><span class="sr-only">O</span></span> CAN JOIN</h2>
+            </header>
+          </div>
+
+            <div class="who__marquees" data-marquee-zone data-cursor="drag">
+            <div class="marquee marquee--lime" data-marquee data-direction="-1" data-speed="46">
+              <div class="marquee__track">
+                <ul class="marquee__group">
+                  <li class="chip"><span>Software</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>AI &amp; Data</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Product Design</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Product Management</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Business Analysis</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                </ul>
+                <ul class="marquee__group" aria-hidden="true">
+                  <li class="chip"><span>Software</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>AI &amp; Data</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Product Design</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Product Management</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Business Analysis</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="marquee marquee--outline" data-marquee data-direction="1" data-speed="38">
+              <div class="marquee__track">
+                <ul class="marquee__group">
+                  <li class="chip"><span>Marketing</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Sales</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Business Development</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Finance</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Operations</span><svg class="chip__spark" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark" /></svg></li>
+                </ul>
+                <ul class="marquee__group" aria-hidden="true">
+                  <li class="chip"><span>Marketing</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Sales</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Business Development</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Finance</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                  <li class="chip"><span>Operations</span><svg class="chip__spark" viewBox="0 0 48 48"><use href="#i-spark" /></svg></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. WHAT YOU GET -->
+        <section class="get section" id="get" data-section-bg="#F6F3EA" aria-labelledby="get-title">
+          <span class="get__watermark" aria-hidden="true">What you get</span>
+          <div class="container get__grid">
+            <header class="section-head get__head" data-reveal="head">
+              <p class="eyebrow">05</p>
+              <h2 class="section-title" id="get-title">What you get</h2>
+            </header>
+
+            <div class="get__list">
+              <article class="benefit" data-benefit>
+                <span class="benefit__ghost" aria-hidden="true">01</span>
+                <span class="benefit__spot" aria-hidden="true"></span>
+                <span class="benefit__num">01</span>
+                <span class="benefit__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-role" /></svg>
+                </span>
+                <h3 class="benefit__title">A real role with clear responsibility</h3>
+                <span class="benefit__mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-spark" /></svg>
+                </span>
+              </article>
+              <article class="benefit" data-benefit>
+                <span class="benefit__ghost" aria-hidden="true">02</span>
+                <span class="benefit__spot" aria-hidden="true"></span>
+                <span class="benefit__num">02</span>
+                <span class="benefit__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-feedback" /></svg>
+                </span>
+                <h3 class="benefit__title">Mentor feedback</h3>
+                <span class="benefit__mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-spark" /></svg>
+                </span>
+              </article>
+              <article class="benefit" data-benefit>
+                <span class="benefit__ghost" aria-hidden="true">03</span>
+                <span class="benefit__spot" aria-hidden="true"></span>
+                <span class="benefit__num">03</span>
+                <span class="benefit__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-network" /></svg>
+                </span>
+                <h3 class="benefit__title">A team and a professional network</h3>
+                <span class="benefit__mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-spark" /></svg>
+                </span>
+              </article>
+              <article class="benefit" data-benefit>
+                <span class="benefit__ghost" aria-hidden="true">04</span>
+                <span class="benefit__spot" aria-hidden="true"></span>
+                <span class="benefit__num">04</span>
+                <span class="benefit__icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-portfolio" /></svg>
+                </span>
+                <h3 class="benefit__title">A portfolio with evidence of your work</h3>
+                <span class="benefit__mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><use href="#i-spark" /></svg>
+                </span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. THE PILOT COHORT -->
+        <section class="pilot section" id="pilot" data-section-bg="#0B0B0B" aria-labelledby="pilot-title">
+          <div class="container pilot__layout">
+            <header class="section-head pilot__head" data-reveal="head">
+              <p class="eyebrow">06</p>
+              <h2 class="section-title" id="pilot-title">The pilot cohort</h2>
+            </header>
+
+            <div class="pilot__emblem" aria-hidden="true">
+              <svg class="pilot__emblem-svg js-eyes" viewBox="-200 -200 400 400">
+                <defs>
+                  <path id="pilot-emblem-path" d="M -166,0 a 166,166 0 1,1 332,0 a 166,166 0 1,1 -332,0" />
+                </defs>
+                <g class="pilot__emblem-type">
+                  <text>
+                    <textPath href="#pilot-emblem-path" startOffset="0" textLength="1028" lengthAdjust="spacing">THE PILOT COHORT · 6–8 PARTICIPANTS · 12 WEEKS · 1 VENTURE ·</textPath>
+                  </text>
+                </g>
+                <circle class="pilot__emblem-dash" r="150" />
+                <g class="pilot__emblem-ticks">
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(0)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(30)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(60)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(90)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(120)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(150)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(180)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(210)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(240)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(270)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(300)" />
+                  <line x1="0" y1="-146" x2="0" y2="-131" transform="rotate(330)" />
+                </g>
+                <g class="pilot__emblem-dots">
+                  <circle class="pilot__emblem-dot" cx="0" cy="-104" r="7" />
+                  <circle class="pilot__emblem-dot" cx="73.54" cy="-73.54" r="7" />
+                  <circle class="pilot__emblem-dot" cx="104" cy="0" r="7" />
+                  <circle class="pilot__emblem-dot" cx="73.54" cy="73.54" r="7" />
+                  <circle class="pilot__emblem-dot" cx="0" cy="104" r="7" />
+                  <circle class="pilot__emblem-dot" cx="-73.54" cy="73.54" r="7" />
+                  <circle class="pilot__emblem-dot pilot__emblem-dot--ghost" cx="-104" cy="0" r="6.5" />
+                  <circle class="pilot__emblem-dot pilot__emblem-dot--ghost" cx="-73.54" cy="-73.54" r="6.5" />
+                </g>
+                <g class="pilot__emblem-core">
+                  <path
+                    class="pilot__emblem-ring"
+                    fill-rule="evenodd"
+                    d="M 0 -52 A 52 52 0 1 1 0 52 A 52 52 0 1 1 0 -52 Z M 0 -24.44 A 24.44 24.44 0 1 0 0 24.44 A 24.44 24.44 0 1 0 0 -24.44 Z"
+                  />
+                  <g class="eye" data-eye><circle class="eye__blink" cx="-8.3" cy="0" r="6.5" /></g>
+                  <g class="eye" data-eye><circle class="eye__blink" cx="8.3" cy="0" r="6.5" /></g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="pilot__counters">
+              <div class="counter" data-counter>
+                <div class="counter__value" aria-hidden="true">
+                  <span data-count="6">6</span><span class="counter__dash">–</span><span data-count="8">8</span>
+                </div>
+                <p class="counter__label"><span class="sr-only">6–8 </span>participants</p>
+              </div>
+              <span class="pilot__dot" aria-hidden="true"></span>
+              <div class="counter" data-counter>
+                <div class="counter__value" aria-hidden="true"><span data-count="12">12</span></div>
+                <p class="counter__label"><span class="sr-only">12 </span>weeks</p>
+              </div>
+              <span class="pilot__dot" aria-hidden="true"></span>
+              <div class="counter" data-counter>
+                <div class="counter__value" aria-hidden="true"><span data-count="1">1</span></div>
+                <p class="counter__label"><span class="sr-only">1 </span>venture</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. HONEST ANSWERS -->
+        <section class="answers section" id="answers" data-section-bg="#F6F3EA" aria-labelledby="answers-title">
+          <div class="container answers__grid">
+            <header class="section-head answers__head" data-reveal="head">
+              <p class="eyebrow">07</p>
+              <h2 class="section-title" id="answers-title">Honest answers</h2>
+              <div class="answers__dial" aria-hidden="true">
+                <svg class="answers__dial-svg js-eyes" viewBox="-140 -140 280 280">
+                  <circle class="answers__dial-orbit" r="118" />
+                  <g class="answers__dial-stations">
+                    <circle cx="0" cy="-118" r="3.5" />
+                    <circle cx="112.2" cy="-36.5" r="3.5" />
+                    <circle cx="69.4" cy="95.5" r="3.5" />
+                    <circle cx="-69.4" cy="95.5" r="3.5" />
+                    <circle cx="-112.2" cy="-36.5" r="3.5" />
+                  </g>
+                  <g class="answers__dial-rotor">
+                    <circle class="answers__dial-marker" cx="0" cy="-118" r="7.5" />
+                  </g>
+                  <path
+                    class="answers__dial-ring"
+                    fill-rule="evenodd"
+                    d="M 0 -84 A 84 84 0 1 1 0 84 A 84 84 0 1 1 0 -84 Z M 0 -39.48 A 39.48 39.48 0 1 0 0 39.48 A 39.48 39.48 0 1 0 0 -39.48 Z"
+                  />
+                  <g class="eye answers__dial-pupil" data-eye><circle class="eye__blink" cx="-13.4" cy="0" r="10.5" /></g>
+                  <g class="eye answers__dial-pupil" data-eye><circle class="eye__blink" cx="13.4" cy="0" r="10.5" /></g>
+                </svg>
+                <span class="answers__dial-num">01</span>
+              </div>
+            </header>
+
+            <div class="accordion" data-accordion>
+              <article class="accordion__item">
+                <h3 class="accordion__heading">
+                  <button class="accordion__btn" type="button" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
+                    <span class="accordion__index">01</span>
+                    <span class="accordion__q">Is it a course?</span>
+                    <span class="accordion__icon" aria-hidden="true"><span></span><span></span></span>
+                  </button>
+                </h3>
+                <div class="accordion__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                  <div class="accordion__inner">
+                    <p><strong>No.</strong> You learn by building.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="accordion__item">
+                <h3 class="accordion__heading">
+                  <button class="accordion__btn" type="button" id="faq-btn-2" aria-expanded="true" aria-controls="faq-panel-2">
+                    <span class="accordion__index">02</span>
+                    <span class="accordion__q">Is a job guaranteed?</span>
+                    <span class="accordion__icon" aria-hidden="true"><span></span><span></span></span>
+                  </button>
+                </h3>
+                <div class="accordion__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                  <div class="accordion__inner">
+                    <p><strong>No.</strong> You gain real experience and evidence of your work.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="accordion__item">
+                <h3 class="accordion__heading">
+                  <button class="accordion__btn" type="button" id="faq-btn-3" aria-expanded="true" aria-controls="faq-panel-3">
+                    <span class="accordion__index">03</span>
+                    <span class="accordion__q">Is it a hackathon?</span>
+                    <span class="accordion__icon" aria-hidden="true"><span></span><span></span></span>
+                  </button>
+                </h3>
+                <div class="accordion__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                  <div class="accordion__inner">
+                    <p><strong>No.</strong> It is a 12-week journey.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="accordion__item">
+                <h3 class="accordion__heading">
+                  <button class="accordion__btn" type="button" id="faq-btn-4" aria-expanded="true" aria-controls="faq-panel-4">
+                    <span class="accordion__index">04</span>
+                    <span class="accordion__q">Will the venture become a company?</span>
+                    <span class="accordion__icon" aria-hidden="true"><span></span><span></span></span>
+                  </button>
+                </h3>
+                <div class="accordion__panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                  <div class="accordion__inner">
+                    <p><strong>Not always.</strong> Stopping based on evidence is also a valid result.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="accordion__item">
+                <h3 class="accordion__heading">
+                  <button class="accordion__btn" type="button" id="faq-btn-5" aria-expanded="true" aria-controls="faq-panel-5">
+                    <span class="accordion__index">05</span>
+                    <span class="accordion__q">Who owns the venture?</span>
+                    <span class="accordion__icon" aria-hidden="true"><span></span><span></span></span>
+                  </button>
+                </h3>
+                <div class="accordion__panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                  <div class="accordion__inner">
+                    <p>It is agreed in writing before the cohort starts.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. FINAL CTA -->
+        <section class="final" id="final" aria-labelledby="final-title">
+          <div class="final__sticky">
+            <div class="final__portal" aria-hidden="true">
+              <div class="final__portal-fill"></div>
+              <svg class="final__portal-ring" viewBox="-120 -120 240 240">
+                <path
+                  d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                  fill-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <div class="final__warp" aria-hidden="true">
+              <span class="final__echo final__echo--1"></span>
+              <span class="final__echo final__echo--2"></span>
+              <span class="final__echo final__echo--3"></span>
+            </div>
+
+            <div class="final__content container">
+              <h2 class="final__title" id="final-title" aria-label="One team. One venture. 12 weeks.">
+                <span class="final__lines">
+                  <span class="final__line"><span class="final__line-in"><span class="eye-o"><svg class="js-eyes" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false"><path class="eye-o__ring" fill-rule="evenodd" d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z" /><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g></svg><span class="sr-only">O</span></span>ne team.</span></span>
+                  <span class="final__line"><span class="final__line-in final__line-in--lime"><span class="eye-o eye-o--invert"><svg class="js-eyes" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false"><path class="eye-o__ring" fill-rule="evenodd" d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z" /><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g><g class="eye eye-o__pupil" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g></svg><span class="sr-only">O</span></span>ne venture.</span></span>
+                  <span class="final__line"><span class="final__line-in">12 weeks.</span></span>
+                </span>
+              </h2>
+
+              <a
+                class="btn btn--lime js-magnetic final__btn"
+                href="https://register.example.com"
+                data-register
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="btn__label">Apply now</span>
+                <span class="btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+                </span>
+              </a>
+
+              <footer class="final__footer">
+                <div class="final__brand">
+                  <svg class="final__logo js-eyes" viewBox="-120 -120 240 240" aria-hidden="true">
+                    <path
+                      class="final__logo-ring"
+                      fill-rule="evenodd"
+                      d="M 0 -100 A 100 100 0 1 1 0 100 A 100 100 0 1 1 0 -100 Z M 0 -47 A 47 47 0 1 0 0 47 A 47 47 0 1 0 0 -47 Z"
+                    />
+                    <g class="eye" data-eye><circle class="eye__blink" cx="-16" cy="0" r="12.5" /></g>
+                    <g class="eye" data-eye><circle class="eye__blink" cx="16" cy="0" r="12.5" /></g>
+                  </svg>
+                  <p class="final__tagline">Building Ventures. Developing Builders.</p>
+                </div>
+              </footer>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </body>
+</html>

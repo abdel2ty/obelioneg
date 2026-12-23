@@ -33,9 +33,7 @@ export function initGap() {
     });
 
     if (kind === 'silos') {
-      tl.from(all('[data-tower]'), { yPercent: -140, autoAlpha: 0, stagger: 0.16, duration: 0.35, ease: 'power3.in' }, 0)
-        .from(all('.tower .bot'), { scale: 0, stagger: 0.025, duration: 0.2, ease: 'back.out(2)' }, 0.55)
-        .from(all('[data-nolink]'), { scale: 0, rotation: -180, stagger: 0.08, duration: 0.2, ease: 'back.out(2.4)' }, 0.8);
+      silos(tl, all);
     } else if (kind === 'exp') {
       experience(tl, all);
     } else {
@@ -92,4 +90,19 @@ function business(tl, all) {
   tl.to(all('[data-was]'), { autoAlpha: 0, scale: 0.4, duration: 0.06 }, 0.86)
     .from(all('[data-now]'), { autoAlpha: 0, scale: 2.2, duration: 0.1, ease: 'power3.in' }, 0.89)
     .to(all('.wheel'), { rotation: 90, duration: 0.14, ease: 'power2.inOut' }, 0.9);
+}
+
+/** Three crews start as one crowd, drift apart, and every link between them breaks. */
+function silos(tl, all) {
+  const scene = all('.chasm__scene')[0];
+  const u = (n) => () => (n * scene.offsetWidth) / 100;
+  const [dev, mkt, des] = all('[data-isle]');
+
+  tl.from(dev, { y: u(30), scale: 0.6, duration: 0.45, ease: 'power2.inOut' }, 0)
+    .from(mkt, { x: u(24), y: u(-20), scale: 0.6, duration: 0.45, ease: 'power2.inOut' }, 0)
+    .from(des, { x: u(-24), y: u(-20), scale: 0.6, duration: 0.45, ease: 'power2.inOut' }, 0)
+    .from(all('.links'), { autoAlpha: 0, duration: 0.15 }, 0.4)
+    .from(all('[data-nolink]'), { scale: 0, rotation: -180, stagger: 0.07, duration: 0.15, ease: 'back.out(2.4)' }, 0.55)
+    .from(all('[data-say]'), { scale: 0, stagger: 0.08, duration: 0.14, ease: 'back.out(2)' }, 0.6)
+    .from(all('[data-apart]'), { scale: 0, duration: 0.14, ease: 'back.out(2)' }, 0.85);
 }

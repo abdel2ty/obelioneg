@@ -3,6 +3,7 @@ import '../styles/base.css';
 import '../styles/sections.css';
 import '../styles/elevate.css';
 import '../styles/dock.css';
+import '../styles/tour.css';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,6 +22,7 @@ import { initElevation } from './elevation.js';
 import { initGap } from './gap.js';
 import { initGapFx } from './gapfx.js';
 import { initDock } from './dock.js';
+import { offerTour } from './tour.js';
 import { initHow } from './how.js';
 import { initJourney } from './journey.js';
 import { initMarquee } from './marquee.js';
@@ -128,6 +130,7 @@ function boot() {
       root.classList.remove('is-loading');
       ScrollTrigger.refresh();
       marquee.refresh();
+      offerTour(lenis);
     },
   });
 

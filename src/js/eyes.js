@@ -80,11 +80,22 @@ export function initEyes(lenis) {
   const now = () => performance.now();
   const clampUnit = gsap.utils.clamp(-1, 1);
 
+  const seen = new Set();
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => seen[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+  });
+  followers.forEach(({ svg }) => watcher.observe(svg));
+
+  let last = 0;
   function update() {
+    // A few updates a second is enough: the tweens smooth the movement.
+    if (now() - last < 120 || document.hidden) return;
+    last = now();
     const useTouch = coarse.matches && now() - pointer.touchedAt < 1100;
     const useScroll = coarse.matches && !useTouch && now() - scrollLook.at < 4000;
 
     followers.forEach(({ svg, movers }) => {
+      if (!seen.has(svg)) return;
       const rect = svg.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
@@ -144,7 +155,7 @@ export function initEyes(lenis) {
   groups.forEach((group, index) => {
     const schedule = () => {
       gsap.delayedCall(gsap.utils.random(2.4, 6.5), () => {
-        if (!document.hidden) blink(group);
+        if (!document.hidden && seen.has(group.svg)) blink(group);
         schedule();
       });
     };
