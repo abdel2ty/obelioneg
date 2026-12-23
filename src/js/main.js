@@ -20,7 +20,6 @@ import { initHero } from './hero.js';
 import { initBackground } from './background.js';
 import { initElevation } from './elevation.js';
 import { initGap } from './gap.js';
-import { initGapFx } from './gapfx.js';
 import { initDock } from './dock.js';
 import { offerTour } from './tour.js';
 import { initHow } from './how.js';
@@ -88,7 +87,6 @@ function boot() {
     initDock();
     setRegisterLinks(REGISTER_URL);
     initEyes();
-    initGapFx();
     return;
   }
 
@@ -100,7 +98,6 @@ function boot() {
 
   initProgress();
   initGap();
-  initGapFx();
   initHow();
   initJourney();
   // Created after the pinned journey so section-color triggers measure the final layout.

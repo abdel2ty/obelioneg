@@ -1,0 +1,15 @@
+node_modules/
+dist/
+
+# local env and tooling
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

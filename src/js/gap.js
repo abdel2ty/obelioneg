@@ -1,26 +1,25 @@
 import { gsap } from 'gsap';
 import { prefersReduced, qsa } from './utils.js';
 
-/** The Gap: four full-screen scenes that stack and play as you scroll. */
+/** The Gap: four cards that stack, each telling its problem as you scroll. */
 export function initGap() {
   if (prefersReduced()) return;
+
+  const scenes = { silos, journey, exp: experience, idea: business };
 
   qsa('[data-chasm]').forEach((panel) => {
     const kind = panel.dataset.chasm;
     const all = (selector) => qsa(selector, panel);
 
-    // Title and copy land as the panel arrives.
     gsap.from(all('.chasm__copy > *'), {
-      y: 70,
+      y: 50,
       autoAlpha: 0,
       stagger: 0.1,
-      duration: 0.8,
+      duration: 0.7,
       ease: 'power4.out',
       scrollTrigger: { trigger: panel, start: 'top 55%', toggleActions: 'play none none reverse' },
     });
 
-    // The scene itself is tied to the scroll position.
-    if (kind === 'journey') return;
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -31,15 +30,47 @@ export function initGap() {
         invalidateOnRefresh: true,
       },
     });
-
-    if (kind === 'silos') {
-      silos(tl, all);
-    } else if (kind === 'exp') {
-      experience(tl, all);
-    } else {
-      business(tl, all);
-    }
+    scenes[kind](tl, all);
   });
+}
+
+/** Distances follow the square scene, in hundredths of its width. */
+const unit = (all) => {
+  const [scene] = all('.chasm__scene');
+  return (n) => () => (n * scene.offsetWidth) / 100;
+};
+
+/** Three crews start shoulder to shoulder, then drift into separate rooms. */
+function silos(tl, all) {
+  const u = unit(all);
+  const [dev, mkt, des] = all('[data-room]');
+
+  tl.from(mkt, { y: u(30), autoAlpha: 0, duration: 0.3, ease: 'power2.out' }, 0)
+    .from(dev, { x: u(20), autoAlpha: 0, duration: 0.4, ease: 'power2.inOut' }, 0.1)
+    .from(des, { x: u(-20), autoAlpha: 0, duration: 0.4, ease: 'power2.inOut' }, 0.1)
+    .from(all('[data-nolink]'), { scale: 0, rotation: -180, stagger: 0.08, duration: 0.18, ease: 'back.out(2.4)' }, 0.52)
+    .from(all('[data-say]'), { scale: 0, stagger: 0.07, duration: 0.14, ease: 'back.out(2)' }, 0.62)
+    .from(all('[data-apart]'), { scale: 0, duration: 0.14, ease: 'back.out(2)' }, 0.84);
+}
+
+/** Right, left, right, left through the course, and it stops short of real users. */
+function journey(tl, all) {
+  const u = unit(all);
+  const [walker] = all('[data-walker]');
+  const steps = all('[data-step]');
+  const stops = [[0, 0], [64, 18], [0, 36], [64, 54], [32, 61]];
+
+  tl.fromTo(all('[data-road]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.64 }, 0.1);
+  stops.forEach(([x, y], i) => {
+    const at = 0.1 + i * 0.16;
+    if (i) {
+      tl.to(walker, { x: u(x), y: u(y), duration: 0.16, ease: 'sine.inOut' }, at - 0.16)
+        .to(walker, { rotation: i % 2 ? 14 : -14, duration: 0.08, yoyo: true, repeat: 1 }, at - 0.16);
+    }
+    if (steps[i]) tl.to(steps[i], { backgroundColor: '#d4ff3a', scale: 1.08, duration: 0.05 }, at);
+  });
+  tl.from(all('[data-stop]'), { scale: 0, duration: 0.1, ease: 'back.out(2.4)' }, 0.74)
+    .from(all('[data-users]'), { y: u(10), autoAlpha: 0, duration: 0.12 }, 0.86);
 }
 
 /** Jump for the job, hit "experience required", fall, and land back where you began. */
@@ -90,19 +121,4 @@ function business(tl, all) {
   tl.to(all('[data-was]'), { autoAlpha: 0, scale: 0.4, duration: 0.06 }, 0.86)
     .from(all('[data-now]'), { autoAlpha: 0, scale: 2.2, duration: 0.1, ease: 'power3.in' }, 0.89)
     .to(all('.wheel'), { rotation: 90, duration: 0.14, ease: 'power2.inOut' }, 0.9);
-}
-
-/** Three crews start as one crowd, drift apart, and every link between them breaks. */
-function silos(tl, all) {
-  const scene = all('.chasm__scene')[0];
-  const u = (n) => () => (n * scene.offsetWidth) / 100;
-  const [dev, mkt, des] = all('[data-isle]');
-
-  tl.from(dev, { y: u(30), scale: 0.6, duration: 0.45, ease: 'power2.inOut' }, 0)
-    .from(mkt, { x: u(24), y: u(-20), scale: 0.6, duration: 0.45, ease: 'power2.inOut' }, 0)
-    .from(des, { x: u(-24), y: u(-20), scale: 0.6, duration: 0.45, ease: 'power2.inOut' }, 0)
-    .from(all('.links'), { autoAlpha: 0, duration: 0.15 }, 0.4)
-    .from(all('[data-nolink]'), { scale: 0, rotation: -180, stagger: 0.07, duration: 0.15, ease: 'back.out(2.4)' }, 0.55)
-    .from(all('[data-say]'), { scale: 0, stagger: 0.08, duration: 0.14, ease: 'back.out(2)' }, 0.6)
-    .from(all('[data-apart]'), { scale: 0, duration: 0.14, ease: 'back.out(2)' }, 0.85);
 }
