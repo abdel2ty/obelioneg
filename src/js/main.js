@@ -2,6 +2,7 @@ import 'lenis/dist/lenis.css';
 import '../styles/base.css';
 import '../styles/sections.css';
 import '../styles/elevate.css';
+import '../styles/dock.css';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -19,6 +20,7 @@ import { initBackground } from './background.js';
 import { initElevation } from './elevation.js';
 import { initGap } from './gap.js';
 import { initGapFx } from './gapfx.js';
+import { initDock } from './dock.js';
 import { initHow } from './how.js';
 import { initJourney } from './journey.js';
 import { initMarquee } from './marquee.js';
@@ -81,6 +83,8 @@ function boot() {
   if (reduced) {
     // Static, fully readable fallback: no smooth scroll, no pins, no preloader.
     initAccordion();
+    initDock();
+    setRegisterLinks(REGISTER_URL);
     initEyes();
     initGapFx();
     return;
@@ -107,6 +111,8 @@ function boot() {
   initElevation();
   initAccordion();
   initFinal();
+  initDock(lenis);
+  setRegisterLinks(REGISTER_URL);
   initEyes(lenis);
 
   let heroApi = null;
