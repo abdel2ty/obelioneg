@@ -259,87 +259,59 @@
 
         <!-- 2. THE GAP -->
         <section class="gap section" id="gap" data-section-bg="#F6F3EA" aria-labelledby="gap-title">
-          <svg class="gap__fracture" viewBox="-150 -150 300 300" aria-hidden="true" focusable="false">
-            <g class="gap__fracture-rotor">
-              <path class="gap__fracture-arc gap__fracture-arc--blue" d="M -35.7 -114.6 A 120 120 0 0 1 82.4 -87.2" />
-              <path class="gap__fracture-arc gap__fracture-arc--ink" d="M 94.7 -73.7 A 120 120 0 0 1 94.7 73.7" />
-              <path class="gap__fracture-arc gap__fracture-arc--lime" d="M 82.4 87.2 A 120 120 0 0 1 -35.7 114.6" />
-              <path class="gap__fracture-arc gap__fracture-arc--orange" d="M -52.7 108.8 A 120 120 0 0 1 -114.1 -38.9" />
-            </g>
-            <circle class="gap__fracture-core" r="44" />
-            <circle class="gap__fracture-dot" cx="0" cy="-120" r="4.5" />
-          </svg>
           <div class="container">
             <header class="section-head" data-reveal="head">
               <p class="eyebrow">01</p>
               <h2 class="section-title" id="gap-title">The gap</h2>
-              <span class="gap__meter" aria-hidden="true"><b data-gap-meter>01</b><i>/</i>04</span>
             </header>
 
-            <div class="gap__stack">
-              <article class="gap-card gap-card--blue" style="--i: 0" data-gap-card>
-                <div class="gap-card__tilt">
-                  <div class="gap-card__top">
-                    <span class="gap-card__num">01</span>
-                    <span class="gap-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 48 48"><use href="#i-silos" /></svg>
-                    </span>
-                  </div>
-                  <div class="gap-card__body">
-                    <h3 class="gap-card__title">Learning in silos</h3>
-                    <p class="gap-card__text">
-                      Developers learn with developers, marketers with marketers.
-                    </p>
-                  </div>
-                  <span class="gap-card__shard" aria-hidden="true"></span>
+            <div class="gap__panels">
+              <article class="gap-panel gap-panel--blue is-open" data-gap-panel>
+                <h3 class="gap-panel__title">
+                  <button type="button" class="gap-panel__btn" aria-expanded="true">
+                    <span class="gap-panel__num">01</span>
+                    <span class="gap-panel__name">Learning in silos</span>
+                  </button>
+                </h3>
+                <div class="gap-panel__body">
+                  <svg class="gap-panel__art" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><g class="a-line"><rect x="14" y="30" width="86" height="160" rx="43"/><rect x="117" y="30" width="86" height="160" rx="43"/><rect x="220" y="30" width="86" height="160" rx="43"/></g><g class="a-fill a-bob"><circle cx="57" cy="78" r="13"/><circle cx="57" cy="142" r="13"/><circle cx="160" cy="92" r="13"/><circle cx="160" cy="156" r="13"/><circle cx="263" cy="66" r="13"/><circle cx="263" cy="126" r="13"/></g></svg>
+                  <p class="gap-panel__text">Developers learn with developers, marketers with marketers.</p>
                 </div>
               </article>
-
-              <article class="gap-card gap-card--ink" style="--i: 1" data-gap-card>
-                <div class="gap-card__tilt">
-                  <div class="gap-card__top">
-                    <span class="gap-card__num">02</span>
-                    <span class="gap-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 48 48"><use href="#i-journey" /></svg>
-                    </span>
-                  </div>
-                  <div class="gap-card__body">
-                    <h3 class="gap-card__title">No full journey</h3>
-                    <p class="gap-card__text">Courses rarely take you from problem to real users.</p>
-                  </div>
-                  <span class="gap-card__shard" aria-hidden="true"></span>
+              <article class="gap-panel gap-panel--ink" data-gap-panel>
+                <h3 class="gap-panel__title">
+                  <button type="button" class="gap-panel__btn" aria-expanded="false">
+                    <span class="gap-panel__num">02</span>
+                    <span class="gap-panel__name">No full journey</span>
+                  </button>
+                </h3>
+                <div class="gap-panel__body">
+                  <svg class="gap-panel__art" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><path class="a-line a-march" stroke-dasharray="10 12" d="M20 180C90 180 70 90 150 100"/><path class="a-line a-faint" stroke-dasharray="3 12" d="M188 96C260 80 230 40 296 40"/><circle class="a-fill" cx="20" cy="180" r="11"/><path class="a-line" d="M158 88l24 24M182 88l-24 24"/><path class="a-line a-faint" d="M296 40V8l-30 9 30 9"/></svg>
+                  <p class="gap-panel__text">Courses rarely take you from problem to real users.</p>
                 </div>
               </article>
-
-              <article class="gap-card gap-card--lime" style="--i: 2" data-gap-card>
-                <div class="gap-card__tilt">
-                  <div class="gap-card__top">
-                    <span class="gap-card__num">03</span>
-                    <span class="gap-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 48 48"><use href="#i-briefcase" /></svg>
-                    </span>
-                  </div>
-                  <div class="gap-card__body">
-                    <h3 class="gap-card__title">Experience gap</h3>
-                    <p class="gap-card__text">Employers want experience that is hard to get.</p>
-                  </div>
-                  <span class="gap-card__shard" aria-hidden="true"></span>
+              <article class="gap-panel gap-panel--lime" data-gap-panel>
+                <h3 class="gap-panel__title">
+                  <button type="button" class="gap-panel__btn" aria-expanded="false">
+                    <span class="gap-panel__num">03</span>
+                    <span class="gap-panel__name">Experience gap</span>
+                  </button>
+                </h3>
+                <div class="gap-panel__body">
+                  <svg class="gap-panel__art" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><path class="a-fill" d="M0 140h112v80H0zM208 140h112v80H208z"/><path class="a-line a-march" stroke-dasharray="6 12" d="M100 108Q160 30 220 108"/><circle class="a-fill a-hop" cx="90" cy="120" r="16"/><path class="a-line" d="M254 140V76l38 11-38 12"/></svg>
+                  <p class="gap-panel__text">Employers want experience that is hard to get.</p>
                 </div>
               </article>
-
-              <article class="gap-card gap-card--paper" style="--i: 3" data-gap-card>
-                <div class="gap-card__tilt">
-                  <div class="gap-card__top">
-                    <span class="gap-card__num">04</span>
-                    <span class="gap-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 48 48"><use href="#i-idea" /></svg>
-                    </span>
-                  </div>
-                  <div class="gap-card__body">
-                    <h3 class="gap-card__title">An idea is not a business</h3>
-                    <p class="gap-card__text">It needs customers, product, sales and money.</p>
-                  </div>
-                  <span class="gap-card__shard" aria-hidden="true"></span>
+              <article class="gap-panel gap-panel--orange" data-gap-panel>
+                <h3 class="gap-panel__title">
+                  <button type="button" class="gap-panel__btn" aria-expanded="false">
+                    <span class="gap-panel__num">04</span>
+                    <span class="gap-panel__name">An idea is not a business</span>
+                  </button>
+                </h3>
+                <div class="gap-panel__body">
+                  <svg class="gap-panel__art" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><circle class="a-line" cx="160" cy="110" r="42"/><path class="a-fill" d="M160 82c4 20 8 24 28 28-20 4-24 8-28 28-4-20-8-24-28-28 20-4 24-8 28-28Z"/><g class="a-line a-march" stroke-dasharray="7 9"><rect x="18" y="16" width="64" height="54" rx="14"/><rect x="238" y="16" width="64" height="54" rx="14"/><rect x="18" y="150" width="64" height="54" rx="14"/><rect x="238" y="150" width="64" height="54" rx="14"/></g></svg>
+                  <p class="gap-panel__text">It needs customers, product, sales and money.</p>
                 </div>
               </article>
             </div>

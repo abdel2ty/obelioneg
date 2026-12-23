@@ -139,129 +139,6 @@ html.is-motion .grain {
   }
 }
 
-/* ---------- THE GAP ---------- */
-
-.site main > .gap > .gap__fracture {
-  position: absolute;
-  top: clamp(56px, 10.5vw, 168px);
-  right: clamp(-160px, -7.5vw, -54px);
-  z-index: 0;
-  display: block;
-  width: clamp(240px, 34vw, 520px);
-  height: auto;
-  pointer-events: none;
-}
-
-.gap__fracture-rotor {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.gap__fracture-arc {
-  fill: none;
-  stroke-width: 15;
-  stroke-linecap: round;
-}
-
-.gap__fracture-arc--blue {
-  stroke: var(--blue);
-}
-
-.gap__fracture-arc--ink {
-  stroke: var(--ink);
-}
-
-.gap__fracture-arc--lime {
-  stroke: var(--lime);
-}
-
-.gap__fracture-arc--orange {
-  stroke: var(--orange);
-}
-
-.gap__fracture-core {
-  fill: none;
-  stroke: rgba(11, 11, 11, 0.18);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 8;
-}
-
-.gap__fracture-dot {
-  fill: var(--orange);
-}
-
-.gap__meter {
-  position: absolute;
-  right: 0;
-  bottom: 0.2em;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35em;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(0.7rem, 1vw, 0.84rem);
-  line-height: 1;
-  letter-spacing: 0.14em;
-  color: rgba(11, 11, 11, 0.42);
-}
-
-.gap__meter::before {
-  content: "";
-  align-self: center;
-  width: 30px;
-  height: 2px;
-  margin-right: 8px;
-  border-radius: 2px;
-  background: var(--orange);
-}
-
-.gap__meter b {
-  display: inline-block;
-  min-width: 2ch;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.gap__meter i {
-  font-style: normal;
-  opacity: 0.6;
-}
-
-.gap-card__shard {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: clamp(24px, 3vw, 38px);
-  background: repeating-radial-gradient(
-    circle at 104% 116%,
-    transparent 0 58px,
-    currentColor 58px 60px,
-    transparent 60px 88px,
-    currentColor 88px 89.5px,
-    transparent 89.5px 122px,
-    currentColor 122px 123px,
-    transparent 123px 160px
-  );
-  opacity: 0.17;
-  pointer-events: none;
-}
-
-.gap-card:nth-child(2) .gap-card__shard {
-  background-position: 20px 0;
-  opacity: 0.2;
-}
-
-.gap-card:nth-child(3) .gap-card__shard {
-  background-position: -14px 10px;
-  opacity: 0.14;
-}
-
-.gap-card:nth-child(4) .gap-card__shard {
-  background-position: 8px -12px;
-  opacity: 0.18;
-}
-
 /* ---------- HOW IT WORKS ---------- */
 
 .how__sticky {
@@ -948,8 +825,7 @@ html.is-motion .grain {
 @media (prefers-reduced-motion: reduce) {
   .how__ticks,
   .how__arcs,
-  .how__shock,
-  .gap__meter {
+  .how__shock {
     display: none;
   }
 

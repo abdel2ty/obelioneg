@@ -2,74 +2,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FINE_POINTER_MQ, prefersReduced, qs, qsa } from './utils.js';
 
-/* ---------- The Gap: drifting fracture + live card counter ---------- */
-
-function initGapExtras() {
-  const gap = qs('.gap');
-  if (!gap) return;
-
-  const fracture = qs('.gap__fracture', gap);
-  const rotor = qs('.gap__fracture-rotor', gap);
-  const meter = qs('[data-gap-meter]', gap);
-
-  if (fracture) {
-    gsap.fromTo(
-      fracture,
-      { yPercent: -9 },
-      {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: gap,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.2,
-        },
-      },
-    );
-  }
-
-  if (rotor) {
-    gsap.fromTo(
-      rotor,
-      { rotation: -22 },
-      {
-        rotation: 68,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: gap,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.4,
-        },
-      },
-    );
-  }
-
-  if (meter) {
-    qsa('[data-gap-card]', gap).forEach((card, index) => {
-      const setCard = () => {
-        const label = String(index + 1).padStart(2, '0');
-        if (meter.textContent === label) return;
-        meter.textContent = label;
-        gsap.fromTo(
-          meter,
-          { yPercent: 45, autoAlpha: 0.2 },
-          { yPercent: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out', overwrite: 'auto' },
-        );
-      };
-
-      ScrollTrigger.create({
-        trigger: card,
-        start: 'top 70%',
-        end: 'bottom 30%',
-        onEnter: setCard,
-        onEnterBack: setCard,
-      });
-    });
-  }
-}
-
 /* ---------- What You Get: pointer spotlight on each editorial row ---------- */
 
 function initBenefitSpot() {
@@ -268,7 +200,6 @@ function initAnswersDial() {
  */
 export function initElevation() {
   if (prefersReduced()) return;
-  initGapExtras();
   initBenefitSpot();
   initPilotEmblem();
   initAnswersDial();

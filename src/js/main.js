@@ -81,6 +81,7 @@ function boot() {
     // Static, fully readable fallback: no smooth scroll, no pins, no preloader.
     initAccordion();
     initEyes();
+    initGap();
     return;
   }
 
