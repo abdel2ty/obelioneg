@@ -94,6 +94,11 @@ const SCENES = {
     const stars = Array.from({ length: 110 }, () => [Math.random(), Math.random(), rand(0.6, 2)]);
     const SIGNS = [[3, 'Problem', -1], [7, 'Lessons', 1], [11, 'Quizzes', -1], [15, 'Certificate', 1]];
     const END = 20;
+    const FEET = 0.91; // how far ahead of the camera the learner stands
+    const REACH = 0.64; // share of the half road the swerve covers
+    const curve = (z) => Math.sin(z * 0.62) * 0.8;
+    // -1 = left, 1 = right: each sign pulls the learner to its side.
+    const lane = (z) => -Math.cos(((z - 3) * Math.PI) / 4) * Math.max(0, Math.min(1, (END - 1 - z) / 3));
     let cam = 0;
 
     const mascot = (ctx, x, y, r, ring, pupil, look) => {
@@ -149,29 +154,42 @@ const SCENES = {
       const at = (z) => {
         const d = Math.max(0.35, z - cam);
         const k = 1.6 / (d + 0.6);
-        return { d, k, y: hy + drop * Math.min(1.4, k * 0.62), x: vx + look * 60 * Math.min(1, k) };
+        const bend = (curve(z) - curve(cam + FEET)) * half * Math.min(1.1, k);
+        return { d, k, y: hy + drop * Math.min(1.4, k * 0.62), x: vx + bend + look * 60 * Math.min(1, k) };
       };
 
-      // The road stops at END; past it there is nothing.
+      // The road winds left and right and stops at END; past it there is nothing.
       const near = at(cam + 0.35);
       const far = at(END);
       const edge = (q, side) => q.x + side * half * q.k;
+      const points = [];
+      for (let z = cam + 0.35; z < END; z += 0.2) points.push(at(z));
+      points.push(far);
       ctx.beginPath();
-      ctx.moveTo(edge(near, -1), near.y);
-      ctx.lineTo(edge(far, -1), far.y);
-      ctx.lineTo(edge(far, 1), far.y);
-      ctx.lineTo(edge(near, 1), near.y);
+      points.forEach((q) => ctx.lineTo(edge(q, -1), q.y));
+      [...points].reverse().forEach((q) => ctx.lineTo(edge(q, 1), q.y));
       ctx.fillStyle = rgba(INK, 0.9);
       ctx.fill();
       ctx.lineWidth = 4;
       ctx.strokeStyle = rgba(LIME, 1);
-      [-1, 1].forEach((side) => line(ctx, edge(near, side), near.y, edge(far, side), far.y));
-      for (let z = Math.floor(cam); z < END - 0.5; z += 1) {
+      [-1, 1].forEach((side) => {
+        ctx.beginPath();
+        points.forEach((q) => ctx.lineTo(edge(q, side), q.y));
+        ctx.stroke();
+      });
+      for (let z = Math.floor(cam) + 1; z < END - 0.5; z += 1) {
         const a = at(z);
         const b = at(z + 0.5);
         ctx.lineWidth = Math.max(1, 9 * a.k);
-        ctx.strokeStyle = rgba(CREAM, 0.8);
+        ctx.strokeStyle = rgba(CREAM, 0.35);
         line(ctx, a.x, a.y, b.x, b.y);
+      }
+
+      // The learner's zigzag: from one station to the next.
+      for (let z = cam + 0.45; z < END - 1; z += 0.28) {
+        const q = at(z);
+        const done = z < cam + FEET;
+        dot(ctx, q.x + lane(z) * half * q.k * REACH, q.y, Math.max(1, 5 * q.k), rgba(LIME, done ? 0.95 : 0.4));
       }
 
       // Barrier at the end of the course.
@@ -213,16 +231,23 @@ const SCENES = {
         ctx.globalAlpha = 1;
       });
 
-      // The learner, walking to the edge.
+      // The learner, swerving right and left on the way to the edge.
       const r = sw * 0.085;
       const moving = Math.abs(p * (END - 2.2) - cam) > 0.05;
       const bob = moving ? Math.abs(Math.sin(cam * 6)) * r * 0.35 : Math.sin(t * 2) * 3;
+      const feet = at(cam + FEET);
+      const wx = feet.x + lane(cam + FEET) * half * feet.k * REACH;
+      const heading = Math.max(-1, Math.min(1, (lane(cam + FEET + 0.5) - lane(cam + FEET - 0.5)) * 1.4));
       const wy = hy + drop * 0.66;
       ctx.beginPath();
-      ctx.ellipse(vx, wy + r * 1.1, r * 0.8, r * 0.18, 0, 0, TAU);
+      ctx.ellipse(wx, wy + r * 1.1, r * 0.8, r * 0.18, 0, 0, TAU);
       ctx.fillStyle = rgba(LIME, 0.3);
       ctx.fill();
-      mascot(ctx, vx, wy - bob, r, rgba(CREAM, 1), rgba(LIME, 1), look * 2);
+      ctx.save();
+      ctx.translate(wx, wy - bob);
+      ctx.rotate(heading * 0.3);
+      mascot(ctx, 0, 0, r, rgba(CREAM, 1), rgba(LIME, 1), heading * 1.6 + look);
+      ctx.restore();
     };
   },
 
