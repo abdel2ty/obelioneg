@@ -1734,7 +1734,17 @@
 .gap { position: relative; color: var(--ink); }
 .gap__head.section-head { margin: 0; padding: clamp(80px, 11vh, 130px) var(--pad) clamp(10px, 3vh, 40px); }
 .gap__head .section-title { font-size: clamp(3.4rem, 15vw, 15rem); }
-.gap::after { content: ""; display: block; height: 45vh; }
+.gap__head.section-head { padding-bottom: clamp(30px, 6vh, 70px); }
+
+/* Room for the last card to hold before "How it works" slides over it. */
+.gap::after { content: ""; display: block; height: 150vh; height: 150svh; }
+.site main > .gap + .how { z-index: 3; }
+.gap + .how {
+  margin-top: -100vh;
+  margin-top: -100svh;
+  border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0;
+  box-shadow: 0 -20px 50px rgba(11, 11, 11, 0.3);
+}
 
 .chasm,
 .site main > .gap > .chasm {
@@ -1743,48 +1753,71 @@
   height: 100vh;
   height: 100svh;
   margin-bottom: 45vh;
-  padding: 84px clamp(14px, 3vw, 44px) clamp(14px, 3vh, 32px);
+  overflow: hidden;
+  border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 -20px 50px rgba(11, 11, 11, 0.22);
 }
 .site main > .gap > .chasm--exp { margin-bottom: 75vh; }
-.chasm:last-child { margin-bottom: 0; }
+.site main > .gap > .chasm:last-of-type { margin-bottom: 0; }
 
-.chasm { --bg: var(--ink); --fg: var(--cream); --accent: var(--lime); }
+.chasm { --bg: var(--ink); --fg: var(--cream); --accent: var(--lime); --hl: var(--lime); --hl-ink: var(--ink); }
 .chasm--journey { --bg: var(--blue); }
-.chasm--exp { --bg: var(--cream); --fg: var(--ink); --accent: var(--blue); }
-.chasm--idea { --bg: var(--lime); --fg: var(--ink); --accent: var(--blue); }
+.chasm--exp { --bg: var(--cream); --fg: var(--ink); --accent: var(--blue); --hl: var(--blue); --hl-ink: var(--cream); }
+.chasm--idea { --bg: var(--lime); --fg: var(--ink); --accent: var(--blue); --hl: var(--ink); --hl-ink: var(--lime); }
+
+/* thin orbit rings, as behind the rest of the page */
+.chasm::before {
+  content: "";
+  position: absolute;
+  right: -12vmax;
+  top: -18vmax;
+  width: 56vmax;
+  height: 56vmax;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7vmax transparent;
+  outline: 1.5px solid currentColor;
+  outline-offset: 7vmax;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* outlined watermark, like "How it works" */
+.chasm::after {
+  position: absolute;
+  left: -0.04em;
+  bottom: 40px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(7rem, 22vw, 22rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.chasm--silos::after { content: "Silos"; }
+.chasm--journey::after { content: "Journey"; }
+.chasm--exp::after { content: "Gap"; }
+.chasm--idea::after { content: "Idea"; }
 
 .chasm__inner {
   position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
   gap: 4vw;
   height: 100%;
   max-width: var(--maxw);
   margin-inline: auto;
-  overflow: hidden;
-  padding: clamp(24px, 4vw, 64px);
-  border: 2px solid var(--ink);
-  border-radius: clamp(24px, 2.6vw, 40px);
-  background: var(--bg);
-  color: var(--fg);
+  padding: 84px var(--pad) 104px;
 }
-
-.chasm__inner::after {
-  position: absolute;
-  left: 0.2em;
-  bottom: -0.2em;
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: clamp(7rem, 17vw, 17rem);
-  line-height: 1;
-  opacity: 0.08;
-  pointer-events: none;
-}
-.chasm--silos .chasm__inner::after { content: "01"; }
-.chasm--journey .chasm__inner::after { content: "02"; }
-.chasm--exp .chasm__inner::after { content: "03"; }
-.chasm--idea .chasm__inner::after { content: "04"; }
 
 .chasm__count {
   display: flex;
@@ -1803,19 +1836,43 @@
   margin: 0;
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: clamp(1.8rem, 4.2vw, 4.2rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font-size: clamp(2rem, min(5vw, 10vh), 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
 }
+.chasm__text { max-width: 30ch; margin: 3vh 0 0; font-size: clamp(1rem, 1.5vw, 1.4rem); line-height: 1.5; }
 
-.chasm__text { max-width: 28ch; margin: 3vh 0 0; font-size: clamp(0.95rem, 1.4vw, 1.3rem); line-height: 1.5; }
+/* the hero's "Build one." highlight */
+.chasm__punch { margin: 3vh 0 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(1rem, 1.9vw, 1.9rem); letter-spacing: -0.03em; text-transform: uppercase; }
+.chasm__punch span { display: inline-block; padding: 0.35em 0.5em; border-radius: 0.3em; background: var(--hl); color: var(--hl-ink); rotate: -2deg; }
+
+/* tilted ticker, like "Who can join"; it moves with the scroll */
+.chasm__band {
+  position: absolute;
+  left: -3%;
+  bottom: 22px;
+  z-index: 2;
+  width: 106%;
+  overflow: hidden;
+  padding: 12px 0;
+  background: var(--hl);
+  color: var(--hl-ink);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1.3vw, 1.15rem);
+  text-transform: uppercase;
+  rotate: -1.4deg;
+}
+.chasm--silos .chasm__band { background: var(--orange); color: var(--ink); }
+.chasm__band > div { display: flex; width: max-content; align-items: center; gap: 22px; white-space: nowrap; }
+.chasm__band svg { width: 1em; height: 1em; }
 
 .chasm__scene {
   position: relative;
   container-type: inline-size;
   justify-self: center;
-  width: min(100%, calc(100svh - 180px));
+  width: min(100%, calc(100svh - 196px));
   aspect-ratio: 1;
   font-family: var(--font-head);
   font-weight: 700;
@@ -1904,15 +1961,16 @@
 }
 
 @media (max-width: 899px) {
-  .chasm,
-  .site main > .gap > .chasm { padding: 14px 10px 90px; }
-  .chasm__inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding: 24px 18px 18px; }
+  .chasm__inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; padding: 30px 20px 94px; }
   .chasm__count { margin-bottom: 10px; }
   .chasm__text { margin-top: 10px; }
-  .chasm__scene { width: min(100%, 46svh); }
-  .chasm__inner::after { display: none; }
+  .chasm__punch { margin-top: 12px; }
+  .chasm__scene { width: min(100%, 44svh); }
+  .chasm__band, .chasm::after { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site main > .gap > .chasm { position: relative; margin-bottom: 0; }
+  .gap::after { display: none; }
+  .gap + .how { margin-top: 0; }
 }

@@ -25,12 +25,19 @@ export function initGap() {
       scrollTrigger: {
         trigger: panel,
         start: 'top 75%',
-        end: kind === 'exp' ? '+=135%' : '+=110%',
+        end: kind === 'exp' ? '+=135%' : kind === 'idea' ? '+=105%' : '+=110%',
         scrub: 0.6,
         invalidateOnRefresh: true,
       },
     });
     scenes[kind](tl, all);
+
+    // The ticker slides along with the reader.
+    gsap.fromTo(all('[data-band]'), { xPercent: 0 }, {
+      xPercent: -35,
+      ease: 'none',
+      scrollTrigger: { trigger: panel, start: 'top bottom', end: '+=220%', scrub: true },
+    });
   });
 }
 

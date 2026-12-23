@@ -5,7 +5,7 @@ import { qs, qsa } from './utils.js';
  * "Watch it like a film": offered after the intro on every visit.
  * The page scrolls itself, and any touch, wheel, click or key pauses it.
  */
-const SPEED = 0.55; // screens per second
+const SPEED = 0.42; // screens per second
 const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 export function offerTour(lenis) {
