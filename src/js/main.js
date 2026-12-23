@@ -26,6 +26,7 @@ import {
   initBenefits,
   initCounters,
   initAccordion,
+  initFinal,
 } from './sections.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -102,6 +103,7 @@ function boot() {
   // Wired before the accordion so the answers dial hears its initial state.
   initElevation();
   initAccordion();
+  initFinal();
   initEyes(lenis);
 
   let heroApi = null;

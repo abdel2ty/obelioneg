@@ -369,3 +369,64 @@ export function initAccordion() {
 }
 
 /* ---------- Final CTA: the ring grows and fills the section ---------- */
+
+export function initFinal() {
+  const section = qs('.final');
+  if (!section || prefersReduced()) return;
+
+  const portal = qs('.final__portal', section);
+  const ring = qs('.final__portal-ring', section);
+  const echoes = qsa('.final__echo', section);
+  const lines = qsa('.final__line-in', section);
+  const button = qs('.final__btn', section);
+  const footer = qs('.final__footer', section);
+  if (!portal || !ring) return;
+
+  section.classList.add('final--portal');
+
+  gsap.set(portal, { scale: 0.001, autoAlpha: 1 });
+  gsap.set(ring, { rotate: -35, autoAlpha: 1 });
+  gsap.set(echoes, { scale: 0.5, autoAlpha: 0 });
+  gsap.set(lines, { yPercent: 118 });
+  // Opacity only (not autoAlpha) so the button stays in the tab order and can
+  // be reached by keyboard before the portal has finished growing; focusing
+  // it scrolls the section into view, which runs the reveal.
+  if (button) gsap.set(button, { y: 34, opacity: 0 });
+  if (footer) gsap.set(footer, { y: 28, autoAlpha: 0 });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: 'top 92%',
+      end: 'top top',
+      scrub: 0.8,
+      invalidateOnRefresh: true,
+    },
+  });
+
+  tl.to(portal, { scale: 17, duration: 0.72, ease: 'power2.in' }, 0)
+    .to(ring, { rotate: 80, duration: 0.72, ease: 'power1.inOut' }, 0)
+    .to(ring, { autoAlpha: 0, duration: 0.16, ease: 'power1.out' }, 0.5)
+    .to(
+      lines,
+      { yPercent: 0, duration: 0.26, ease: 'power4.out', stagger: 0.055 },
+      0.47,
+    );
+
+  // Echo rings race ahead of the growing portal, then dissolve behind it.
+  echoes.forEach((echo, index) => {
+    tl.fromTo(
+      echo,
+      { scale: 0.5, autoAlpha: 0 },
+      { scale: 3.1 + index * 1.15, autoAlpha: 0.9, duration: 0.26, ease: 'power1.out' },
+      0.04 + index * 0.07,
+    ).to(echo, { autoAlpha: 0, duration: 0.34, ease: 'power1.in' }, 0.3 + index * 0.07);
+  });
+
+  if (button) {
+    tl.to(button, { y: 0, opacity: 1, duration: 0.2, ease: 'power3.out' }, 0.62);
+  }
+  if (footer) {
+    tl.to(footer, { y: 0, autoAlpha: 1, duration: 0.2, ease: 'power3.out' }, 0.7);
+  }
+}
